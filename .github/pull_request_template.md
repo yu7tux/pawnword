@@ -3,7 +3,11 @@
 ## User-visible change and scope
 
 ## Checks
-- [ ] Ran `node --test` and `node build.js`
+- [ ] Ran `node tools/ci/check.cjs`
 - [ ] Tried the changed path in a browser or explained why it does not apply
 
-Input methods tried, checks skipped and known limitations:
+Tested revision, environment, input methods, skipped checks and known limitations
+
+## Review notes
+
+Summarize what you checked, particularly if you are reviewing your own changes.

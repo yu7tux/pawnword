@@ -9,10 +9,14 @@ Can someone who has never played chess finish the opening? Reproducible reports 
 - For major architecture or plugin contract changes, open a [Request for Comments](.github/ISSUE_TEMPLATE/rfc.md) before implementation. See [Governance](GOVERNANCE.md) for how decisions are made.
 - To report a sensitive problem, follow [Security](SECURITY.md).
 
+## Working on a branch
+
+Follow [GitHub Flow](docs/decisions/015-git-workflow.md). External contributors use a fork. Start a short-lived branch from `main` and submit a pull request. Give the PR a Conventional Commit title such as `fix(chess): keep focus on the selected square`.
+
 ## Preparing a contribution
 
 - Include the smallest reproduction, the expected outcome and your browser and input method. Keep screenshots free of sensitive information.
-- Edit the files under `src/`. Run `node --test`, then `node build.js` and open `index.html`. Include a regression test for changed behavior when feasible.
+- Edit the files under `src/`. Run `node tools/ci/check.cjs` to test, build and check the standalone file. Open `index.html` for UI changes. Include a regression test for changed behavior when feasible.
 - For UI changes, try a wrong move, hints, the full line and replay. Try keyboard and touch where available. Say which checks you skipped.
 - Explain any new dependency, network call or change to the build. The current demo fits in one offline file.
 
