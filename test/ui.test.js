@@ -63,3 +63,25 @@ test('pointer release outside board, drag, arrow navigation, cancel and reset', 
   click('reset')
   assert.match(nodes.notice.textContent, /1 of 6/)
 })
+
+test('undo rewinds one side, preserves hints and stops at the initial position', () => {
+  const {nodes, click} = load()
+  assert.equal(nodes.undo.disabled, true)
+  click('hint','e2','e4','e7','e5','g1','undo')
+  assert.equal(nodes.g1['aria-pressed'],'false')
+  assert.equal(nodes.e4['aria-label'],'e4, White pawn')
+  assert.equal(nodes.e7['aria-label'],'e7, Black pawn')
+  assert.match(nodes.notice.textContent, /e7 → e5/)
+  click('undo')
+  assert.equal(nodes.undo.disabled, true)
+  assert.match(nodes.notice.textContent, /e2 → e4/)
+})
+
+test('undo after completion reopens the final move', () => {
+  const {nodes, click} = load()
+  click('e2','e4','e7','e5','g1','f3','b8','c6','f1','c4','f8','c5','undo')
+  assert.match(nodes.notice.textContent, /Black to play · 6 of 6/)
+  assert.equal(nodes.reset.hidden, false)
+  click('f8','c5')
+  assert.match(nodes.notice.textContent, /Welcome/)
+})

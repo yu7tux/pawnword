@@ -23,7 +23,7 @@ Open the resulting `index.html` in a browser. It works offline. Repeat the build
 | 2 | g1 → f3 | b8 → c6 |
 | 3 | f1 → c4 | f8 → c5 |
 
-Drag a piece or choose its start and end squares. With the keyboard, Tab into the board, use arrows to move focus and press Enter to select. Escape clears a selection. A different line leaves the last accepted position intact.
+Drag a piece or choose its start and end squares. With the keyboard, Tab into the board, use arrows to move focus and press Enter to select. Escape clears a selection. Undo takes back the last accepted move by one side, even after completion. A different line leaves the last accepted position intact.
 
 ## Scope
 

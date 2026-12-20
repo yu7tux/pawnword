@@ -54,6 +54,7 @@ function render(error) {
   el('notice').textContent = error ? 'Different opening. Try again.' : prompt
   el('hint').setAttribute('aria-pressed', String(hints && !!move))
   el('hint').textContent = !move ? 'Play again' : hints ? 'Hide hints' : 'Forgot your opening?'
+  el('undo').disabled = step === 0
   el('reset').hidden = !move
   el('intro').textContent = move ?
     'Play the first three moves for both sides to enter the demo. Drag a piece or select two squares.' :
@@ -148,6 +149,14 @@ function reset() {
   step = 0
   selected = null
   hints = false
+  render()
+}
+
+el('undo').onclick = () => {
+  if (step === 0) return
+  cancelDrag()
+  selected = null
+  step -= 1
   render()
 }
 
