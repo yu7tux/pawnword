@@ -127,6 +127,7 @@ footer:has(details[open]) .footrow{display:block}details[open] pre{white-space:p
 #views:has(button:disabled){opacity:.65}
 :host([data-view=empty]) #note{min-height:34px}
 :host([data-view=empty]) .primary{transition:none}
+:host([data-view=empty]) #submit:enabled:hover:not(:active){background:var(--pine)}
 :host([data-view=empty]) .board i,:host([data-view=empty]) #turn:before{display:none}
 :host([data-view=empty]) #turn{font-size:13px}
 @media(max-width:800px){

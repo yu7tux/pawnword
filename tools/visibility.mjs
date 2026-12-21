@@ -7,6 +7,42 @@ if(process.env.PAWNWORD_FRAMES)mkdirSync(process.env.PAWNWORD_FRAMES,{recursive:
 const url=process.env.PAWNWORD_URL ?? pathToFileURL('pawnword.html').href
 const br=await chromium.launch({executablePath:process.env.PAWNWORD_BROWSER})
 try{
+// A touch submission can leave :hover on Log in until the next tap.
+async function checkEmptyRetry() {
+  const page = await br.newPage({
+    viewport:{width:390,height:844}, isMobile:true, hasTouch:true, offline:!process.env.PAWNWORD_URL
+  })
+  try {
+    const board = page.locator('.board')
+    const submit = page.locator('#submit')
+    const tap = square => page.locator('[data-square="'+square+'"]').tap()
+    const color = () => submit.evaluate(button => getComputedStyle(button).backgroundColor)
+    await page.goto(url)
+    await tap('e2')
+    await tap('e4')
+    await submit.tap()
+    await page.locator('button[data-view=empty]').tap()
+    for (const square of ['e2','e4','c5']) await tap(square)
+    await submit.tap()
+    assert.equal(await page.locator('#note').innerText(),'Incorrect Pawnword. Try again.')
+
+    // Keep the pointer state from submission. Moving it would hide the regression.
+    const before = await color()
+    const full = await page.screenshot({fullPage:true})
+    const grid = await board.screenshot()
+    for (const square of ['e2','e4']) {
+      await tap(square)
+      const after = await color()
+      const samePage = full.equals(await page.screenshot({fullPage:true}))
+      const sameBoard = grid.equals(await board.screenshot())
+      assert.deepEqual({after,samePage,sameBoard},{after:before,samePage:true,sameBoard:true})
+    }
+    await submit.tap()
+    assert.ok(await page.locator('#success').isVisible())
+  } finally { await page.close() }
+}
+
+await checkEmptyRetry()
 const p=await br.newPage({viewport:{width:1330,height:870},offline:!process.env.PAWNWORD_URL,hasTouch:true})
 const errors=[]
 p.on('pageerror',e=>{console.log(e);errors.push(String(e))})
