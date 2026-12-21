@@ -6,6 +6,10 @@ Chess and Go are the first two planned official plugins. See [decision 007](docs
 
 Proposed by Aleksandar Bakalov and accepted on 2026-12-21. [Decision 012](docs/decisions/012-interfaces.md) tracks the text CLI, the interactive terminal board and the option of standalone executables.
 
+## Challenge a friend
+
+A player creates a chess sequence and sends a friend a challenge. The friend watches the moves and tries to repeat them from memory. Leave the sharing mechanism open. This idea has no scheduled release and is outside the [local 0.1.0 demo](docs/decisions/018-interactive-demo.md).
+
 ## Boards and puzzles
 
 | Candidate | What the visitor does |
