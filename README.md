@@ -26,6 +26,14 @@ Visit [localhost](http://127.0.0.1:4173/) or open the generated **pawnword.html*
 
 **Save Pawnword** becomes available after one legal move. Save whenever you like. Play the same moves on the fresh board, then select **Log in**. Undo, Redo and Clear board affect only the current entry. You can retry or log out and play again. Choose **Forgot your Pawnword?** and confirm to start over. Reloading clears everything.
 
+Choose the board above the login grid. Your pointer and finger movements may still be visible to others. Masking does not change entropy.
+
+| Login view | How to play |
+| --- | --- |
+| **Blindfold** | The default after saving and logging out. Tap or click from and to. Pieces stay in the starting position. A dot appears for each legal move. |
+| **Visible** | Watch pieces move, drag or select squares and use Show or Hide for the current attempt. Switching between Visible and Blindfold keeps completed moves and clears selection and notation visibility. |
+| **Empty board** | Enter pairs of squares on a blank grid. Clear board and Log in remain available. Log in checks the entire entry and asks for promotion choices if needed. Switching into or out of this view clears the attempt. |
+
 **Guide me through an example** shows the six moves of the Giuoco Piano in gold. Save the line, then repeat it without hints. In chess notation N stands for knight, as in Nf3 from g1 to f3.
 
 | Turn | White | Black |

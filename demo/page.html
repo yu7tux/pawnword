@@ -110,6 +110,36 @@ footer:has(details[open]) .footrow{display:block}details[open] pre{white-space:p
  footer{font-size:11px}.footrow{align-items:flex-start}#success{padding:24px 0}
 }
 @media(max-width:380px){#tip{max-width:58%}h1{font-size:26px}}
+#views{display:grid;grid-template-columns:1fr 1.14fr 1.37fr;padding:4px;background:#e9ebdf;border-radius:13px;gap:2px;margin:0 0 14px}
+#views button{border-radius:10px;font-size:14px;min-height:42px;gap:7px;white-space:nowrap}
+#views button .ico{width:19px;height:19px}
+#views button[aria-pressed=true]{background:var(--pine);color:var(--paper);box-shadow:0 1px 4px #183e3519}
+#views button[aria-pressed=true] svg{color:var(--gold)}
+#views button:enabled:hover:not([aria-pressed=true]){background:#f9f7ed}
+#show.text{width:auto;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#viewInfo{margin-top:14px;font-size:14px;line-height:1.45;color:var(--muted);max-width:48ch}
+.board.masked button{cursor:default;touch-action:none;-webkit-tap-highlight-color:transparent;transition:none}
+.board.masked button:enabled:hover,.board.masked button:active{box-shadow:none;background:#fff2cd}
+.board.masked .dark:enabled:hover,.board.masked .dark:active{background:#7ca591}
+.board.masked button:focus:not(:focus-visible){outline:0}
+#quietTip{margin-top:20px;border:1px solid #bdcabd;border-radius:12px;padding:14px 17px;font-size:14px;line-height:1.45;color:#35554a}
+#quietTip b{display:block;margin-bottom:4px;color:var(--pine)}
+#views:has(button:disabled){opacity:.65}
+:host([data-view=empty]) #note{min-height:34px}
+:host([data-view=empty]) .primary{transition:none}
+:host([data-view=empty]) .board i,:host([data-view=empty]) #turn:before{display:none}
+:host([data-view=empty]) #turn{font-size:13px}
+@media(max-width:800px){
+ #views{margin-bottom:5px;padding:3px}
+ #views button{min-height:36px;font-size:clamp(11px,3.24vw,14px);gap:4px}
+ #views button .ico{width:16px;height:16px}
+ #viewInfo{font-size:12px;margin-top:6px}
+ #quietTip{margin-top:0;padding:9px 11px;font-size:13px}
+ #quietTip b{display:none}
+ :host([data-view=empty]) #note{min-height:25px}
+}
+.board.masked,.board.masked *{-webkit-tap-highlight-color:transparent;animation:none;transition:none}
+.board.masked button{appearance:none}
 #complexity{grid-column:2;min-width:0;margin-top:14px;padding:15px 18px;background:#fffdf6;border:1px solid var(--line);border-radius:14px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
 #complexity h2{margin:0 0 6px;color:var(--pine);font:700 17px/1.35 system-ui;letter-spacing:-.02em}
 #complexity strong{color:var(--pine);font-variant-numeric:tabular-nums}
@@ -134,8 +164,9 @@ footer:has(details[open]) .footrow{display:block}details[open] pre{white-space:p
   <div class="eyebrow" id="step"></div>
   <h1 id="title" tabindex="-1"></h1>
   <p id="intro"></p>
-  <div id="desktopSlot">
+  <p id="viewInfo" hidden></p><div id="desktopSlot">
    <div id="form">
+    <div id="quietTip" hidden><b>Silent entry</b>Tap the starting square, then the destination for each move. The board stays blank. Press Log in when done.</div>
     <div class="fieldtop"><span>Your Pawnword</span><span id="count"></span></div>
     <div class="field"><span id="fieldicon"></span><div id="entry" aria-label="Pawnword input"></div><button id="show" aria-label="Show moves"></button></div>
     <div id="note" role="status" aria-live="polite"></div>
@@ -146,7 +177,9 @@ footer:has(details[open]) .footrow{display:block}details[open] pre{white-space:p
   </div>
  </section>
  <aside>
-  <div class="boardhead"><span id="turn"></span><span id="tip">Tap or drag a piece</span></div>
+  <div id="views" role="group" aria-label="Board visibility" hidden>
+   <button data-view="visible">Visible</button><button data-view="blindfold">Blindfold</button><button data-view="empty">Empty board</button>
+  </div><div class="boardhead"><span id="turn"></span><span id="tip">Tap or drag a piece</span></div>
   <div class="frame"><div role="group" class="board" aria-label="Chessboard. Play both sides. Arrow keys to move, Enter to select, Escape to cancel."></div>
   <div id="promo" hidden><b>Promote your pawn</b><button data-piece="q">Queen</button><button data-piece="r">Rook</button><button data-piece="b">Bishop</button><button data-piece="n">Knight</button><button id="cancel">Cancel</button></div></div>
   <div class="tools"><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear">Clear board</button></div>

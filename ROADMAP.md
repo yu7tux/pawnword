@@ -16,6 +16,12 @@ A visitor can choose a chess sequence, repeat it and see whether it matches. The
 - Test a matching sequence, a different legal sequence, invalid input, reset and completion. Document the platforms tested and any limitations.
 - Prepare the [public launch checklist](docs/decisions/017-release-strategy.md#public-launch-checklist), including an interactive demo and small tasks for new contributors.
 
+## Next priority after 0.1.0 — Private Board
+
+Private Board is the adopted priority for the next iteration. The computer shows a single-use QR code and session status. The phone shows the board and receives the moves. The player checks which session they are confirming on the phone. The computer never receives the move sequence.
+
+Before implementation, specify how to bind confirmation to that session, verify it independently, expire or cancel requests, handle disconnections and prevent replay. An arbitrary client message cannot prove a login. The local 0.1.0 demo includes no phone pairing or QR control.
+
 ## Later milestones
 
 | Milestone | Goal |

@@ -58,6 +58,8 @@ assert.match(await p.locator('#title').innerText(),/Please enter\s+your Pawnword
 assert.ok(await p.locator('#undo').isDisabled() && await p.locator('#redo').isDisabled())
 assert.ok(await p.locator('#show').isDisabled())
 assert.equal(await p.locator('.hint').count(),0)
+assert.ok(!await visible('show'))
+await p.locator('button[data-view=visible]').click()
 await go('e2e4 c7c5')
 assert.doesNotMatch(await p.locator('#entry').innerText(),/e2|c7/)
 assert.doesNotMatch(await p.locator('#note').innerText(),/Incorrect/)

@@ -5,6 +5,7 @@
 Create your Pawnword by playing both colors. Save after one move or keep playing. Repeat the line from memory to log in, retry after a miss or log out and play again. A different legal move stays in play until you confirm. Even identical final positions can tell two different stories.
 
 - Try the [offline build](../README.md#try-it-locally) with a keyboard, mouse or touch screen. The guided Giuoco Piano takes six half-moves. Save it and repeat without hints.
+- Log in using Blindfold, Visible or Empty board. Blindfold keeps pieces in place. Empty board defers checks until Log in. Someone nearby may still see where you point or tap.
 - Compare the number of possible sequences with a fixed password format for the first 15 freely chosen moves. Maximum entropy assumes equally likely sequences. Copy stats omits the moves.
 - Play in a terminal with coordinate notation. Undo, redo or reset the current entry. Use a promotion suffix to choose a queen, rook, bishop or knight.
 - Integrate the [Web Component](../README.md#web-component) or use the shared chess session without a browser. The only comparison mode in this release is SEQUENCE.
