@@ -10,7 +10,7 @@ This is a toy for public demos. Anyone can read or skip the sequence. Keep priva
 
 ## Try it locally
 
-Use Node.js 22 or 24 from the repository root. There are no packages to install.
+Use Node.js 22 or 24 from the repository root. The prototype needs no package installation.
 
 ```sh
 node --test
@@ -44,6 +44,15 @@ The first release is planned to include a Web Component and a text CLI for Linux
 - [Ideas for future plugins](IDEAS.md)
 
 ## Contributing and project decisions
+
+To check the four private TypeScript packages and the offline prototype together, use pnpm 10.34.10 from the repository root.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run check
+```
+
+The [workspace guide](docs/workspace.md) covers setup, individual checks and tested versions. The packages have empty entry points while the browser demo remains the only runnable application.
 
 - Start with the [roadmap](ROADMAP.md) and [changelog](CHANGELOG.md) to see what is planned and what works today.
 - Read [Contributing](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) before submitting a change.

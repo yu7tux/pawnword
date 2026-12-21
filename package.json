@@ -1,0 +1,24 @@
+{
+  "name": "pawnword-workspace",
+  "private": true,
+  "type": "commonjs",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": "22.x || 24.x"
+  },
+  "scripts": {
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "node --test",
+    "check:entries": "node tools/check-entries.mjs",
+    "check:html": "node build.js && node tools/check-html.cjs",
+    "check": "pnpm run build && pnpm run typecheck && pnpm run check:entries && pnpm test && pnpm run check:html"
+  },
+  "devDependencies": {
+    "@pawnword/chess": "workspace:*",
+    "@pawnword/cli": "workspace:*",
+    "@pawnword/core": "workspace:*",
+    "@pawnword/web": "workspace:*",
+    "typescript": "5.9.3"
+  }
+}
