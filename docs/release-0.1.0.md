@@ -1,6 +1,6 @@
 # Pawnword 0.1.0 release notes
 
-**Candidate awaiting approval**
+[Play in your browser](https://pawnword.mechanicalmind.org/) · [Download the offline game](https://github.com/yu7tux/pawnword/releases/download/v0.1.0/pawnword.html) · [Install from npm](../README.md#use-the-packages)
 
 Play a classic opening or create one from scratch. Play both colors, confirm your moves and repeat them from memory. A different legal move stays in play until you confirm. Even identical final positions can tell two different stories.
 
@@ -8,15 +8,15 @@ Play a classic opening or create one from scratch. Play both colors, confirm you
 - Play in a terminal with coordinate notation. Undo, redo or reset the current entry. Use a promotion suffix to choose a queen, rook, bishop or knight.
 - Integrate the [Web Component](../README.md#web-component) or use the shared chess session without a browser. The only comparison mode in this release is SEQUENCE.
 
-This is a local memory game. Keep accounts, actual passwords and access decisions outside it. No moves are sent to a server. Standard chess is the only ruleset.
+**For play only.** This memory game has no accounts and protects no data. Never enter real passwords. No moves are sent to a server. Standard chess is the only ruleset.
 
-| Proposed npm package | Version | Entry |
+| npm package | Version | Entry |
 | --- | --- | --- |
-| @pawnword/core | 0.1.0 | Session |
-| @pawnword/chess | 0.1.0 | ChessSession and parseMove |
-| @pawnword/web | 0.1.0 | pawnword-board registration |
-| @pawnword/cli | 0.1.0 | pawnword executable |
+| [@pawnword/core](https://www.npmjs.com/package/@pawnword/core/v/0.1.0) | 0.1.0 | Session |
+| [@pawnword/chess](https://www.npmjs.com/package/@pawnword/chess/v/0.1.0) | 0.1.0 | ChessSession and parseMove |
+| [@pawnword/web](https://www.npmjs.com/package/@pawnword/web/v/0.1.0) | 0.1.0 | pawnword-board registration |
+| [@pawnword/cli](https://www.npmjs.com/package/@pawnword/cli/v/0.1.0) | 0.1.0 | pawnword executable |
 
-Use Node.js 22 or 24. See [local verification](workspace.md) and the [release candidate PR](https://github.com/yu7tux/pawnword/pull/23) for the tested revision and platform matrix. macOS, physical touch and assistive technology with a human operator remain unverified.
+Use Node.js 22 or 24. See the [workspace guide](workspace.md) to reproduce the checks. The 0.1.0 release candidate was tested on Windows with Chromium. macOS, physical touch and human screen reader testing remain unverified.
 
 [Contribute](../CONTRIBUTING.md) · [Changelog](../CHANGELOG.md) · [MIT](../LICENSE) · [Third-party notices](../THIRD_PARTY_NOTICES)

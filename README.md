@@ -4,7 +4,7 @@
 
 Play both sides of a chess opening. Then try to reproduce it from memory. Even two openings that end on the same board can be different Pawnwords.
 
-[Try it locally](#try-it-locally) · [Demo address for launch](https://pawnword.mechanicalmind.org/) · [0.1.0 release notes](docs/release-0.1.0.md)
+[Play in your browser](https://pawnword.mechanicalmind.org/) · [Install from npm](#use-the-packages) · [Try it locally](#try-it-locally) · [0.1.0 release notes](docs/release-0.1.0.md)
 
 **Just for fun.** This game protects no data and has no accounts. Anyone can skip the board. Never use real passwords. Moves stay in the current session. The CLI uses a plain terminal, so input may remain visible in scrollback.
 
@@ -20,7 +20,7 @@ pnpm run check
 pnpm run preview
 ```
 
-Visit [localhost](http://127.0.0.1:4173/) or open the generated **pawnword.html** directly, even offline. The hosted demo and registry packages await launch approval.
+Visit [localhost](http://127.0.0.1:4173/) or open the generated **pawnword.html** directly, even offline. You can also download [pawnword.html from the 0.1.0 release](https://github.com/yu7tux/pawnword/releases/download/v0.1.0/pawnword.html) and open it without Node.js.
 
 **Try Pawnword** follows the Giuoco Piano. The gold squares show the next move.
 
@@ -35,23 +35,26 @@ Visit [localhost](http://127.0.0.1:4173/) or open the generated **pawnword.html*
 ## CLI
 
 ```sh
-node packages/cli/bin.js
-node packages/cli/bin.js custom --length 4
-node packages/cli/bin.js --help
+npm install @pawnword/cli@0.1.0
+npm exec -- pawnword guided
+npm exec -- pawnword custom --length 4
+npm exec -- pawnword --help
 ```
 
 Enter one move per line, such as `e2e4`. Append `q`, `r`, `b` or `n` for promotion, e.g. `b7a8n`. Type `undo`, `redo`, `reset`, `confirm`, `help` or `exit`. In guided mode the sixth move completes the opening automatically.
 
 ## Use the packages
 
-For the candidate, run this in a fresh npm project next to a folder named `packs` containing the four [local archives](docs/workspace.md#check-the-packed-files).
+Use Node.js 22 or 24. Install just the packages your project uses. Each ships ES modules and TypeScript declarations.
 
 ```sh
-npm install ../packs/pawnword-core-0.1.0.tgz ../packs/pawnword-chess-0.1.0.tgz ../packs/pawnword-web-0.1.0.tgz ../packs/pawnword-cli-0.1.0.tgz
-npm exec --offline -- pawnword guided
+npm install @pawnword/core@0.1.0 @pawnword/chess@0.1.0 @pawnword/web@0.1.0 @pawnword/cli@0.1.0
 ```
 
-After publication the equivalent registry install will be `npm install @pawnword/core@0.1.0 @pawnword/chess@0.1.0 @pawnword/web@0.1.0 @pawnword/cli@0.1.0`. Install just the packages your app uses. Each ships ESM and TypeScript declarations.
+- [@pawnword/core](https://www.npmjs.com/package/@pawnword/core) compares two sequences using your own rules.
+- [@pawnword/chess](https://www.npmjs.com/package/@pawnword/chess) adds standard move legality and chess sessions.
+- [@pawnword/web](https://www.npmjs.com/package/@pawnword/web) registers the board element.
+- [@pawnword/cli](https://www.npmjs.com/package/@pawnword/cli) provides the terminal game.
 
 ### Web Component
 

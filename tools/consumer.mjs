@@ -16,7 +16,7 @@ const packages = ['core','chess','web','cli']
 const tarballs = packages.map(name => {
   const file = resolve(archives,'pawnword-'+name+'-0.1.0.tgz')
   const listing = execFileSync('tar',['-tf',file],{encoding:'utf8'}).trim().split(/\r?\n/)
-  const files = ['package.json','dist/index.js','dist/index.d.ts','LICENSE','THIRD_PARTY_NOTICES']
+  const files = ['package.json','README.md','dist/index.js','dist/index.d.ts','LICENSE','THIRD_PARTY_NOTICES']
   if (name === 'cli') files.push('bin.js')
   if (name === 'web') files.push('dist/styles.js','dist/styles.d.ts','dist/pieces.js','dist/pieces.d.ts')
   assert.deepEqual(listing.sort(), files.map(f=>'package/'+f).sort())
@@ -37,6 +37,9 @@ for (const name of packages) {
   const manifest = read(join(dir,'package.json'))
   assert.doesNotMatch(manifest,/workspace:|link:|file:/)
   const pkg = JSON.parse(manifest)
+  const readme = read(join(dir,'README.md'))
+  assert.ok(readme.startsWith('# @pawnword/'+name+'\n'))
+  assert.ok(readme.includes('npm install @pawnword/'+name))
   assert.equal(pkg.version,'0.1.0')
   assert.equal(pkg.name,'@pawnword/'+name)
   assert.equal(pkg.license,'MIT')

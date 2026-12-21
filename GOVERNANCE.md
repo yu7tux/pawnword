@@ -29,6 +29,8 @@ The initial design records document work done before public launch. After launch
 
 ## Maintaining the project
 
+See [decision 021](docs/decisions/021-project-planning.md) for release milestones, issue priorities and how work moves through review.
+
 The Lead Maintainer invites maintainers based on consistent contributions, sound judgment in reviews and the trust they earn through collaboration. Record each person's scope in [Maintainers](MAINTAINERS.md). Contributors can ask for a decision to be reconsidered by bringing new evidence to the original thread.
 
 Independent plugins require no permission from Pawnword. An official recommendation or catalog listing requires project review. A plugin author can request review in an issue with a link, a working example and the supported Pawnword versions.
