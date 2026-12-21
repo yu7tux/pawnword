@@ -29,6 +29,8 @@ Omit `mode` for the menu. Use `guided` for the Giuoco Piano or `custom` for a me
 
 The completion event reports `welcome`, `match` or `mismatch`. Removing the element ends its session.
 
+The standalone login demo builds on the exported `ChessBoard` view. Its optional statistics belong to the demo wrapper. The npm element keeps the modes and event above.
+
 **For play only.** Never enter real passwords or use the result to control access to private data.
 
 [Play the demo](https://pawnword.mechanicalmind.org/) · [Source and examples](https://github.com/yu7tux/pawnword) · [Report a bug](https://github.com/yu7tux/pawnword/issues) · MIT

@@ -31,6 +31,8 @@ console.log(game.phase) // match
 
 Change the second pattern to `BA` to get `mismatch`. The first confirmation resets the board for the repeat attempt. Return `undefined` from `apply` to reject a move.
 
+Use `new Session(buttons, 'open')` to let the first confirmation set the length. During repetition, `checkAttempt()` returns undefined until complete, then clears the attempt and returns a boolean for retries. Call `end()` to discard the reference.
+
 **For play only.** Never enter real passwords or use the result to control access to private data.
 
 [Play the demo](https://pawnword.mechanicalmind.org/) · [Source and examples](https://github.com/yu7tux/pawnword) · [Report a bug](https://github.com/yu7tux/pawnword/issues) · MIT

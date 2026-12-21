@@ -9,7 +9,7 @@ pnpm install --frozen-lockfile
 pnpm run check
 ```
 
-The root is private. Four independent ESM packages export their JavaScript and declarations from `dist/index`. Core has no DOM, Node or chess dependency. Its fixed-length session stores private action copies and immutable position snapshots. Chess owns the standard adapter and the public guided line. Web handles the DOM and CLI handles stdin. Treat the core contracts as early project interfaces.
+The root is private. Four independent ESM packages export their JavaScript and declarations from `dist/index`. Core has no DOM, Node or chess dependency. Its fixed-length or open session stores private action copies and immutable position snapshots. Chess owns the standard adapter and the public guided line. Web handles the DOM and CLI handles stdin. Treat the core contracts as early project interfaces.
 
 | Command | Purpose |
 | --- | --- |
@@ -24,7 +24,7 @@ The root is private. Four independent ESM packages export their JavaScript and d
 
 ## Browser and CLI
 
-After the main check, run `pnpm exec playwright-core install chromium` or set `PAWNWORD_BROWSER` to an installed Chromium executable. Run `pnpm run test:web`. The browser test opens the offline file and compares moves, board contents, counts, turns and completion events with the CLI using [shared fixtures](../test/scenarios.mjs). The separate stdin tests exercise LF and CRLF. To check a served copy, start `pnpm run preview` and set `PAWNWORD_URL` to `http://127.0.0.1:4173/` for the browser test. Stop preview with Ctrl+C. Set `PAWNWORD_FRAMES` to an existing folder to capture the eight guided frames used for the README.
+After the main check, run `pnpm exec playwright-core install chromium` or set `PAWNWORD_BROWSER` to an installed Chromium executable. Run `pnpm run test:web`. The login test opens the offline file and exercises save, retry, promotion, logout, forget, keyboard, drag, touch emulation, responsive widths, privacy, reduced motion and both clipboard paths. The separate board fixture compares moves, board contents, counts, turns and completion events with the CLI using [shared fixtures](../test/scenarios.mjs). The separate stdin tests exercise LF and CRLF. To check a served copy, start `pnpm run preview` and set `PAWNWORD_URL` to `http://127.0.0.1:4173/` for the browser test. Stop preview with Ctrl+C. Set `PAWNWORD_FRAMES` to an existing folder to capture the login screens and 15 frames for the README. The demo imports the shared board and chess session via package exports. The login wrapper and optional complexity panel stay outside the npm archives.
 
 To check failure propagation, in a disposable copy add a local `test/negative.test.mjs` containing `throw Error('negative probe')`. Verify that `pnpm run check` exits nonzero and names the failing test. Keep the probe out of Git.
 

@@ -16,7 +16,7 @@
     "check:licenses": "node tools/review.mjs",
     "demo": "node tools/site.mjs",
     "preview": "node tools/preview.mjs",
-    "test:web": "node tools/browser.mjs"
+    "test:web": "node tools/browser.mjs && node tools/login.mjs"
   },
   "devDependencies": {
     "@pawnword/chess": "workspace:*",

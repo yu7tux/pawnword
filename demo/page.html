@@ -1,31 +1,197 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Pawnword · Play your opening</title>
+<title>Pawnword · Create your Pawnword</title>
+<style>body{margin:0;background:#faf7ed}</style>
+<body>
+<template id="login">
 <style>
-html{background:#faf6e9;color:#163832;font:16px system-ui,sans-serif}
-body{width:min(1080px,92%);margin:auto;min-height:100svh;display:flex;flex-direction:column}
-header,footer{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:20px 8px;flex-wrap:wrap}
-header{border-bottom:1px solid #16383238}
-strong{font:bold 30px Georgia;letter-spacing:-1.6px;display:flex;align-items:center;gap:10px}
-span{font-size:13px;font-weight:600}
-span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#368466;margin-right:7px}
-pawnword-board{margin:auto 0;padding:3vh 0}
-footer{font-size:14px;border-top:1px solid #16383238}
+:host{--pine:#143c34;--ink:#153930;--muted:#536962;--paper:#faf7ed;--orange:#a74321;--gold:#ffda70;--line:#d5d9ca}
+*{box-sizing:border-box}
+:host{margin:0 auto;width:min(1120px,92%);min-height:100svh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+[hidden]{display:none!important}
+button{font:inherit;font-weight:620;cursor:pointer;touch-action:manipulation;color:inherit;background:none;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:disabled{opacity:.43;cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid #c2582c;outline-offset:3px}
+h1:focus,h2:focus{outline:0}
+svg{display:block;pointer-events:none}
+.ico{width:1.18em;height:1.18em;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+header,footer,.row,.boardhead,.tools,.fieldtop,.footrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:80px;border-bottom:1px solid var(--line)}
+header strong{display:flex;align-items:center;gap:9px;font:bold 31px Georgia;letter-spacing:-1.4px}
+header strong svg{width:35px;height:auto}
+.tag{color:var(--muted);font-weight:550;font-size:14px;display:flex;align-items:center;gap:8px}
+.tag:before{content:'';height:8px;width:8px;border-radius:50%;background:#338560}
+main{margin:auto 0;padding:clamp(20px,4vh,60px) 0;display:grid;grid-template-columns:minmax(0,1fr) min(49.5%,max(420px,calc(100svh - 292px)));gap:0 7%;align-items:center}
+.content{max-width:460px;margin-left:4%}
+.eyebrow{display:flex;align-items:center;gap:9px;color:var(--orange);font:700 12px/1.25 system-ui;letter-spacing:.15em;text-transform:uppercase}
+.eyebrow svg{width:19px;height:19px}
+h1,h2{font:normal clamp(50px,5.6vw,76px)/.99 Georgia,serif;letter-spacing:-.057em;margin:18px 0}
+em{color:var(--orange)}
+p{margin:0;max-width:38ch;color:var(--muted);font-size:clamp(16px,1.44vw,18px);line-height:1.55}
+.fieldtop{font-size:14px;font-weight:670;margin:26px 0 8px}
+#count{font-size:13px;font-weight:550;color:var(--muted);font-variant-numeric:tabular-nums}
+.field{display:flex;align-items:center;gap:12px;background:#fffdf6;border:1.5px solid #a6b5a7;border-radius:12px;padding:0 14px;min-height:58px}
+.field>.ico{color:var(--muted);width:19px}
+#entry{flex:1;min-width:0;white-space:nowrap;overflow:auto;scrollbar-width:thin;padding:9px 0;font-size:15px;color:var(--muted)}
+#entry.filled{font:bold 18px/1.5 ui-monospace,monospace;letter-spacing:.15em;color:var(--pine)}
+#entry.reveal{font:600 15px/1.5 ui-monospace,monospace;letter-spacing:0}
+#show{height:42px;width:34px}
+#show svg{width:21px;height:21px}
+#note{display:flex;align-items:center;gap:6px;min-height:38px;font-size:13px;color:var(--muted)}
+#note.error{color:#a1321c;font-weight:650}
+#note.good{color:#216c4c;font-weight:650}
+.primary{width:100%;border-radius:12px;min-height:56px;font-weight:650;font-size:17px;background:var(--pine);color:white;gap:10px;transition:background .15s}
+.primary:disabled{background:#47685e;color:#fff;opacity:.86}
+.primary:enabled:hover{background:#215d4c}
+.primary .ico{width:20px;height:20px}
+.link{margin:8px auto 0;min-height:42px;display:flex;color:var(--pine);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.link:hover{color:var(--orange)}
+.boardhead{height:32px;margin-bottom:9px;font-size:14px}
+#turn{display:flex;align-items:center;gap:8px;font-weight:670}
+#turn:before{content:'';width:13px;height:13px;background:#fffef6;border:1.5px solid var(--pine);border-radius:50%}
+#turn.black:before{background:var(--pine)}
+#tip{color:var(--muted);font-size:13px;text-align:right}
+.frame{position:relative;padding:2.3%;background:var(--pine);border-radius:3.9%;box-shadow:0 5px 0 #0c2b25,0 14px 26px #183b3022}
+.board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);overflow:hidden;border-radius:1.7%;aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none}
+.board button{position:relative;background:#fff2cd;color:#385545;display:grid;place-items:center;padding:0;min-width:0;min-height:0;touch-action:none;opacity:1}
+.board .dark{background:#7ca591;color:#142f28}
+.board button.last{background:#ffdf8a}
+.board button.dark.last{background:#c7c77a}
+.board button.hint{background:#ffd464}
+.board button[aria-pressed=true]{background:#ffb16b;box-shadow:inset 0 0 0 3px #963e1d}
+.board button:enabled:hover,.board button.over{box-shadow:inset 0 0 0 3px #143c3480}
+.board button:focus-visible{outline:3px dashed #103ead;outline-offset:-4px}
+.board .legal:after{content:'';border-radius:50%;width:27%;aspect-ratio:1;background:#12393270;position:absolute}
+.board .legal:has(svg):after{width:86%;background:none;border:3px solid #993819aa}
+.board svg{position:absolute;width:92%}
+.board i{position:absolute;left:4%;top:2%;font:650 clamp(9px,.83vw,12px) system-ui;pointer-events:none}
+.board i.file{inset:auto 4% 1% auto}
+#ghost{position:fixed;pointer-events:none;z-index:3;transform:translate(-50%,-50%);filter:drop-shadow(0 4px 4px #10352455)}
+.dragging svg{opacity:.28}
+.tools{margin-top:15px;gap:4px}
+.tools button{font-size:14px;border-radius:8px;min-height:38px;padding:0 10px}
+.tools button:enabled:hover{background:#e6ecdd}
+.tools button:last-child{margin-left:auto}
+#promo{position:absolute;inset:0;background:#10362dc9;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:7px;border-radius:inherit}
+#promo b{color:white;width:100%;text-align:center;margin-bottom:9px}
+#promo button{background:var(--paper);padding:10px;font-size:14px;border-radius:8px}
+#promo #cancel{color:white;background:transparent;width:100%}
+#success{margin:auto;max-width:540px;text-align:center;padding:40px 0}
+#success h2{font-size:clamp(50px,6vw,74px)}
+#success p{margin:0 auto}
+#success .primary{max-width:320px;margin:28px auto 0}
+#success .eyebrow{justify-content:center}
+#seal{width:190px;margin:0 auto 20px}
+#resetBox{padding:14px 16px;margin-top:15px;background:#f3ebd9;border:1px solid #dacfb9;border-radius:12px}
+#resetBox p{font-size:15px;max-width:100%;color:var(--ink)}
+#resetBox button{min-height:40px;font-size:14px}
+#forget{color:#a3361b}
+footer{display:block;border-top:1px solid var(--line);font-size:13px;color:#50635b;padding:18px 0}
+footer b{color:var(--pine)}
 summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-details[open]{width:100%}
-pre{white-space:pre-wrap;overflow-wrap:anywhere}
-@media(max-width:600px){header,footer{padding:12px 6px}pawnword-board{padding:0}}
+footer:has(details[open]) .footrow{display:block}details[open] pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-width:100%}
+#mobileSlot{display:none}
+@media(max-height:730px) and (min-width:801px){header{height:62px}main{padding:12px 0}h1{font-size:clamp(45px,4.7vw,64px);margin:12px 0}.fieldtop{margin-top:16px}footer{padding:12px 0}}
+@media(max-width:800px){
+ :host{width:min(92%,480px)}
+ header{height:58px}header strong{font-size:24px}header strong svg{width:27px}.tag{font-size:12px}
+ main{display:flex;flex-direction:column;gap:10px;padding:18px 0 10px;align-items:stretch}
+ .content{margin:0;max-width:none}
+ h1{font-size:clamp(27px,7.4vw,40px);margin:8px 0;line-height:1.05}
+ h1 br{display:none}p{font-size:14px;line-height:1.4;max-width:none}
+ .eyebrow{font-size:10px}.eyebrow svg{width:15px;height:15px}
+ #mobileSlot{display:block}.fieldtop{margin:0 0 5px;font-size:13px}.field{min-height:45px}
+ .tools{margin-top:9px}.tools button{font-size:13px;padding:0 6px;min-height:35px}
+ .boardhead{height:24px;font-size:13px;margin:2px 0 6px}#tip{font-size:11px}
+ #note{min-height:30px;font-size:12px}.primary{min-height:48px;font-size:16px}
+ footer{font-size:11px}.footrow{align-items:flex-start}#success{padding:24px 0}
+}
+@media(max-width:380px){#tip{max-width:58%}h1{font-size:26px}}
+#complexity{grid-column:2;min-width:0;margin-top:14px;padding:15px 18px;background:#fffdf6;border:1px solid var(--line);border-radius:14px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+#complexity h2{margin:0 0 6px;color:var(--pine);font:700 17px/1.35 system-ui;letter-spacing:-.02em}
+#complexity strong{color:var(--pine);font-variant-numeric:tabular-nums}
+#sequences{font-size:clamp(17px,2vw,22px);letter-spacing:-.03em}
+#complexity code{color:var(--orange);font:bold 16px monospace}
+#format{border-top:1px solid var(--line);padding-top:8px;margin-top:9px}
+#complexity p{font-size:13px;max-width:none;margin-top:6px}
+#complexity .actions{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:4px;color:var(--pine)}
+#complexity button{font-size:13px;flex:none;min-height:36px;color:var(--orange)}
+#complexity details[open]{flex:1}
+#complexity .actions:has([open]){display:block}
+#manual{user-select:all;border-left:3px solid var(--gold);padding-left:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:800px){#complexity{padding:13px;margin-top:4px;font-size:13px}}
 </style>
 <header><strong><svg width="38" height="42" viewBox="0 0 40 44" aria-hidden="true">
 <path fill="#163832" d="M0 0H40V34L20 44L0 34Z"/>
 <path fill="#ffd464" d="M10 31V28L14 25L17 18A7 7 0 1 1 23 18L26 25L30 28V31Z"/>
-<path stroke="#163832" stroke-width="2" d="M13 19H27M11 27H29"/></svg>Pawnword</strong>
-<span>Local demo</span></header>
-<pawnword-board></pawnword-board>
-<footer><div><b>Just for fun.</b> No real accounts or data protection. Moves stay on this device.</div>
-<details><summary>Licenses</summary><pre><!-- notices --></pre></details></footer>
-<script type="module">/* bundle */</script>
-</html>
+<path stroke="#163832" stroke-width="2" d="M13 19H27M11 27H29"/></svg>Pawnword</strong><span class="tag">Local demo</span></header>
+<main>
+ <section class="content">
+  <div class="eyebrow" id="step"></div>
+  <h1 id="title" tabindex="-1"></h1>
+  <p id="intro"></p>
+  <div id="desktopSlot">
+   <div id="form">
+    <div class="fieldtop"><span>Your Pawnword</span><span id="count"></span></div>
+    <div class="field"><span id="fieldicon"></span><div id="entry" aria-label="Pawnword input"></div><button id="show" aria-label="Show moves"></button></div>
+    <div id="note" role="status" aria-live="polite"></div>
+    <button class="primary" id="submit"></button>
+    <button class="link" id="more"></button>
+    <div id="resetBox" hidden><p>Forget this Pawnword and create a new one?</p><div class="row"><button id="keep">Keep it</button><button id="forget">Forget Pawnword</button></div></div>
+   </div>
+  </div>
+ </section>
+ <aside>
+  <div class="boardhead"><span id="turn"></span><span id="tip">Tap or drag a piece</span></div>
+  <div class="frame"><div role="group" class="board" aria-label="Chessboard. Play both sides. Arrow keys to move, Enter to select, Escape to cancel."></div>
+  <div id="promo" hidden><b>Promote your pawn</b><button data-piece="q">Queen</button><button data-piece="r">Rook</button><button data-piece="b">Bishop</button><button data-piece="n">Knight</button><button id="cancel">Cancel</button></div></div>
+  <div class="tools"><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear">Clear board</button></div>
+ </aside>
+ <div id="mobileSlot"></div>
+ <section id="complexity" hidden aria-labelledby="complexHeading">
+  <h2 id="complexHeading">Your Pawnword complexity</h2>
+  <div id="empty"></div>
+  <div id="stats" hidden>
+   <div aria-hidden="true"><strong id="sequences"></strong> possible move sequences</div>
+   <div><strong id="bits"></strong> maximum entropy</div>
+   <div id="format"><strong>Comparable password format</strong></div>
+   <div><code id="example"></code> · <span id="pattern"></span></div>
+   <div id="combinations"></div>
+   <p><em>This compares possible combinations. Familiar openings can be easier to guess.</em></p>
+   <div class="actions">
+    <details><summary>How is this calculated?</summary>
+     <p>One move is one turn by White or Black. N(d) counts all legal sequences of exactly d moves from the standard starting position. Different orders count separately, even if they reach the same position.</p>
+     <p id="entropy"></p>
+     <p>This maximum assumes every complete sequence is equally likely. We can't tell how predictable your choices are.</p>
+     <p>Each of L letters has A choices (26 lowercase or 52 mixed case), followed by D digits in fixed positions. Repeats are allowed.</p>
+     <p id="formula"></p>
+     <p>The example illustrates the format. Never use it as a real password.</p>
+    </details>
+    <button id="copy">Copy stats</button>
+   </div>
+   <p id="manual" hidden></p>
+  </div>
+  <span id="announcement" class="sr" role="status" aria-atomic="true"></span>
+ </section>
+</main>
+<section id="success" hidden>
+<svg id="seal" viewBox="0 0 200 170" aria-hidden="true">
+<circle cx="100" cy="86" r="78" fill="#e5ecda"/>
+<g fill="none" stroke="#143c34" stroke-width="10" stroke-linecap="round"><path d="M67 80V49a33 33 0 0 1 66 0"/></g>
+<rect x="48" y="68" width="104" height="82" rx="15" fill="#143c34"/>
+<path fill="#ffdc70" d="M78 134l4-8h36l4 8zM86 122l9-15a15 15 0 1 1 10 0l9 15z"/>
+<g stroke="#b85026" stroke-width="3.5" stroke-linecap="round"><path d="M136 31l6-14m3 22 15-7m-14 16 13 4M30 82h-17m24-8-9-11m6 29-9 8"/></g>
+</svg>
+<div class="eyebrow">Demo account unlocked</div><h2 tabindex="-1">You're <em>in!</em></h2>
+<p>Your moves matched. Log out to try signing in again with the same Pawnword.</p>
+<button class="primary" id="logout">Log out</button>
+</section>
+<footer><div class="footrow"><div><b>Demo only.</b> Reloading clears your Pawnword. No real accounts or passwords.</div>
+<details><summary>Licenses</summary><pre><!-- notices --></pre></details></div></footer>
+</template>
+<pawnword-login show-complexity></pawnword-login>
+<script type="module">/* bundle */</script></html>

@@ -15,8 +15,13 @@ export class Session<P, A> {
   #cursor = 0
   readonly #initial: P
 
-  constructor(private readonly game: Game<P, A>, readonly length = 6) {
-    if (!Number.isSafeInteger(length) || length < 1) throw new RangeError('Expected a positive length')
+  #limit?: number
+
+  constructor(private readonly game: Game<P, A>, length: number | 'open' = 6) {
+    if (length !== 'open') {
+      if (!Number.isSafeInteger(length) || length < 1) throw new RangeError('Expected a positive length')
+      this.#limit = length
+    }
     this.#initial = game.start()
   }
 
@@ -25,11 +30,14 @@ export class Session<P, A> {
   get count() { return this.#cursor }
   get canUndo() { return this.#cursor > 0 }
   get canRedo() { return this.#cursor < this.#history.length }
-  get canConfirm() { return this.#cursor === this.length }
+  /** Open entries grow until confirmed. Only the active prefix is visible. */
+  get length() { return this.#limit ?? this.count }
+  get actions() { return this.#history.slice(0, this.count).map(step => this.game.copy(step.action)) }
+  get canConfirm() { return this.active && this.count > 0 && this.count === this.length }
   get active() { return this.phase === 'create' || this.phase === 'repeat' }
 
   play(input: A) {
-    if (!this.active || this.canConfirm) return false
+    if (!this.active || this.count === this.#limit) return false
     const action = this.game.copy(input)
     const position = this.game.apply(this.position, action)
     if (position === undefined) return false
@@ -47,18 +55,26 @@ export class Session<P, A> {
 
   confirm() {
     if (!this.canConfirm) return false
-    const entry = this.#history.map(step => step.action)
     if (this.#reference) {
-      const reference = this.#reference
-      const match = entry.every((action, i) => this.game.equal(reference[i], action))
+      const match = this.checkAttempt()
       this.end()
       this.#phase = match ? 'match' : 'mismatch'
     } else {
-      this.#reference = entry
+      this.#limit = this.count
+      this.#reference = this.actions
       this.#phase = 'repeat'
       this.reset()
     }
     return true
+  }
+
+  /** Compare only a complete attempt, clearing it but retaining the reference for retries. */
+  checkAttempt(): boolean | undefined {
+    const reference = this.#reference
+    if (!reference || !this.canConfirm) return
+    const match = this.#history.every(({action}, i) => this.game.equal(reference[i], action))
+    this.reset()
+    return match
   }
 
   end() {

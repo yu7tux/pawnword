@@ -11,7 +11,7 @@ export type Position = {
   readonly blocked: boolean
 }
 
-const opening = ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1c4', 'f8c5']
+export const opening = Object.freeze(['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1c4', 'f8c5'])
 const notation = ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5']
 
 export function parseMove(text: string): Move | undefined {
@@ -51,13 +51,22 @@ const standard: Game<Position, Move> = {
   }
 }
 
+/** Legal choices for one square, including each available promotion. */
+export function legalMoves(position: Position, from: string): Move[] {
+  if (!/^[a-h][1-8]$/.test(from)) return []
+  return new Chess(position.fen).moves({verbose:true})
+    .filter(move => move.from === from)
+    .map(move => ({from, to:move.to, promotion:move.promotion as Move['promotion']}))
+}
+
 export class ChessSession {
   readonly #entry: Session<Position, Move>
-  constructor(readonly mode: Mode = 'custom', length = 6) {
+  constructor(readonly mode: Mode = 'custom', length: number | 'open' = 6) {
     this.#entry = new Session(standard, mode === 'guided' ? opening.length : length)
   }
 
   get position() { return this.#entry.position }
+  get moves() { return this.#entry.actions }
   get count() { return this.#entry.count }
   get length() { return this.#entry.length }
   get canUndo() { return this.phase !== 'welcome' && this.#entry.canUndo }
@@ -79,5 +88,6 @@ export class ChessSession {
   redo() { this.#entry.redo() }
   reset() { this.#entry.reset() }
   confirm() { return this.canConfirm && this.#entry.confirm() }
+  checkAttempt() { return this.#entry.checkAttempt() }
   end() { this.#entry.end() }
 }

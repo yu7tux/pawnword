@@ -18,7 +18,7 @@ const tarballs = packages.map(name => {
   const listing = execFileSync('tar',['-tf',file],{encoding:'utf8'}).trim().split(/\r?\n/)
   const files = ['package.json','README.md','dist/index.js','dist/index.d.ts','LICENSE','THIRD_PARTY_NOTICES']
   if (name === 'cli') files.push('bin.js')
-  if (name === 'web') files.push('dist/styles.js','dist/styles.d.ts','dist/pieces.js','dist/pieces.d.ts')
+  if (name === 'web') files.push('dist/board.js','dist/board.d.ts','dist/styles.js','dist/styles.d.ts','dist/pieces.js','dist/pieces.d.ts')
   assert.deepEqual(listing.sort(), files.map(f=>'package/'+f).sort())
   return file
 })

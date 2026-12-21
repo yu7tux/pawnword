@@ -1,20 +1,22 @@
 import assert from 'node:assert/strict'
-import { pathToFileURL } from 'node:url'
+import { build } from 'esbuild-wasm'
 import { chromium } from 'playwright-core'
 import { Terminal } from '@pawnword/cli'
 import { scenarios } from '../test/scenarios.mjs'
 
-const frames = process.env.PAWNWORD_FRAMES
+const bundle = await build({stdin:{contents:"import '@pawnword/web'",resolveDir:process.cwd()},
+  bundle:true,write:false,format:'iife',target:'es2022'})
 const browser = await chromium.launch({executablePath:process.env.PAWNWORD_BROWSER})
 console.log('Chromium', browser.version())
 try {
-  const page = await browser.newPage({hasTouch:true, offline:!process.env.PAWNWORD_URL, viewport:{width:1100,height:760}})
+  const page = await browser.newPage({hasTouch:true, offline:true, viewport:{width:1100,height:760}})
   page.setDefaultTimeout(4000)
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
   page.on('request', r => { if (r.url() !== url) errors.push(r.url()) })
   page.on('console', e => { if (e.type() === 'error') errors.push(e.text()) })
-  const url = process.env.PAWNWORD_URL ?? pathToFileURL('pawnword.html').href
+  const url = new URL('board-fixture.html', import.meta.url).href
+  await page.addInitScript({content:bundle.outputFiles[0].text})
   const board = page.locator('pawnword-board').first()
   const el = selector => board.locator(selector)
   const square = name => el('[data-square="'+name+'"]')
@@ -29,9 +31,6 @@ try {
       await button.click()
     }
   }
-  const frame = async i => {
-    if (frames) await page.screenshot({path:frames+'/frame'+i+'.png'})
-  }
   const names = {p:'pawn',r:'rook',b:'bishop',n:'knight',q:'queen',k:'king'}
   for (const {name, mode, length, steps, result} of scenarios) {
     await page.goto(url)
@@ -40,14 +39,11 @@ try {
       window.results = []
       node.addEventListener('pawnword-complete', e => window.results.push(e.detail))
     }, length)
-    if (name === 'guided') await frame(0)
     await el('#'+mode).click()
     const terminal = new Terminal(mode,length)
     const game = terminal.game
     let reference
-    let stepIndex = 0
     for (const step of steps) {
-      if (name === 'guided') await frame(++stepIndex)
       if (step === 'confirm') {
         if (game.phase === 'create') reference = game.position.fen
         else if (name === 'transposition') assert.equal(game.position.fen, reference)
@@ -90,7 +86,6 @@ try {
       if (step === 'e2e5') assert.match(view.status,/Illegal/)
     }
     assert.equal(game.phase,result)
-    if (name === 'guided') await frame(7)
     console.log(name, result)
   }
 

@@ -1,9 +1,8 @@
 import { ChessSession, type Mode, type Move } from '@pawnword/chess'
-import { piece } from './pieces.js'
+import { ChessBoard, names } from './board.js'
+export { ChessBoard } from './board.js'
 import { styles } from './styles.js'
 
-const squares = Array.from({length:64}, (_, i) => 'abcdefgh'[i%8] + (8 - (i >> 3)))
-const names: Record<string,string> = {p:'pawn',r:'rook',n:'knight',b:'bishop',k:'king',q:'queen'}
 const results = {welcome:'Welcome to Pawnword!', match:'A perfect match!', mismatch:'Different openings.'}
 const template = `<style>${styles}</style>
 <main><section>
@@ -27,13 +26,13 @@ const template = `<style>${styles}</style>
   <button id="back">Start over</button>
 </section>
 <aside><div class="frame"><div class="board" role="group" aria-label="Chessboard, White at the bottom" aria-describedby="keys">
-  ${squares.map(s => '<button data-square="'+s+'"></button>').join('')}
 </div></div><div id="keys"></div></aside></main>`
 
 export function registerPawnword() {
   if (customElements.get('pawnword-board')) return
   customElements.define('pawnword-board', class extends HTMLElement {
     #root = this.attachShadow({ mode:'open' })
+    #board: ChessBoard
     #game?: ChessSession
     #selected = ''
     #promotion?: Move
@@ -45,6 +44,7 @@ export function registerPawnword() {
     constructor() {
       super()
       this.#root.innerHTML = template
+      this.#board = new ChessBoard(this.#get('.board'))
       this.#root.addEventListener('click', event => {
         const button = (event.target as Element).closest('button')
         if (!button || button.disabled) return
@@ -96,15 +96,7 @@ export function registerPawnword() {
       }
       const square = (event.target as HTMLElement).dataset.square
       if (!square) return
-      const index = squares.indexOf(square)
-      const next = new Map([['ArrowUp',index-8],['ArrowDown',index+8],
-        ['ArrowLeft',index%8 ? index-1 : index],['ArrowRight',index%8===7 ? index : index+1]]).get(event.key)
-      if (next === undefined) return
-      event.preventDefault()
-      this.#cursor = squares[next] ?? square
-      this.#get('[data-square="'+square+'"]').tabIndex = -1
-      this.#get('[data-square="'+this.#cursor+'"]').tabIndex = 0
-      this.#focus()
+      this.#cursor = this.#board.navigate(square,event)
     }
 
     #select(to: string) {
@@ -176,20 +168,8 @@ export function registerPawnword() {
       status.textContent = done ? results[phase] : `${count} / ${length} · ${turn} ${message}` +
         (hint ? ` ${hint.move.slice(0,2)} → ${hint.move.slice(2)} (${hint.notation})` : '')
       this.#get('#keys').textContent = game && !done ? 'Arrow keys to move · Enter to select · Esc to cancel' : 'White plays from the bottom'
-      squares.forEach((square,i) => {
-        const button = this.#get('[data-square="'+square+'"]')
-        const symbol = position.board[square]
-        const label = symbol ? (symbol === symbol.toUpperCase() ? 'White ' : 'Black ') + names[symbol.toLowerCase()] : 'empty'
-        button.setAttribute('aria-label', square + ', ' + label)
-        button.setAttribute('aria-pressed', String(square === this.#selected))
-        button.tabIndex = square === this.#cursor ? 0 : -1
-        button.disabled = !editing || !!game?.canConfirm
-        button.className = (i + (i >> 3)) % 2 ? 'dark' : ''
-        if (hint?.move.includes(square)) button.classList.add('hint')
-        if (hint?.move.endsWith(square)) button.classList.add('target')
-        button.innerHTML = (symbol ? piece(symbol) : '') +
-          (i%8 ? '' : '<i>'+square[1]+'</i>') + (i<56 ? '' : '<i class="file">'+square[0]+'</i>')
-      })
+      this.#board.render(position, {selected:this.#selected, cursor:this.#cursor,
+        disabled:!editing || !!game?.canConfirm, hint:hint?.move})
     }
   })
 }

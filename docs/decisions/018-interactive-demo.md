@@ -1,14 +1,26 @@
 # 018 — Interactive demo for the web and text CLI
 
-Accepted 2026-12-21 · Implementation pending
+Accepted 2026-12-21 · Updated for the 0.1.0 login demo
 
-The 0.1.0 demo offers the same two choices in the browser and in the [text CLI](012-interfaces.md). One visitor plays both sides. The session runs locally without an account or a server. Keep entries in memory for the current session only. Reloading the page or exiting the CLI discards them. Use the demo for play and learning. Keep real credentials and access decisions outside it.
+The public web demo starts on **Create your Pawnword**. The reusable board and [text CLI](012-interfaces.md) retain their original modes. One visitor plays both sides. The session runs locally without an account or a server. Keep entries in memory for the current session only. Reloading the page or exiting the CLI discards them. Use the demo for play and learning. Keep real credentials and access decisions outside it.
 
-## Try Pawnword
+## Public web demo
+
+The player chooses the length by saving after any legal move. The optional Giuoco Piano guide ends with Save Pawnword after six half-moves. In both cases saving resets the board, selection, eye, hints and history. Log in compares the exact ordered moves, including promotion, only after a complete attempt. Incorrect attempts leave the saved line intact. Success offers Log out for another attempt. Forget requires confirmation. Reload or removal discards the session.
+
+The demo wrapper opts into the creation panel with `<pawnword-login show-complexity>`. Omit the attribute before connecting to hide it. This wrapper belongs to the demo source. The npm board keeps its existing appearance and result-only event.
+
+For free play, N(d) is the [initial position perft](https://www.chessprogramming.org/Perft_Results#Initial_Position) at exactly d half-moves, including transpositions. The [published counts](https://github.com/jniemann66/juddperft) are stored locally through d = 15. Count zero moves as one empty sequence. Show the prompt until the first move. Longer entries remain playable. The guided line is fixed and receives no score.
+
+Maximum entropy is log₂ N(d) for uniform selection of entire sequences. [Human choices can be predictable](https://pages.nist.gov/800-63-4/sp800-63b/passwords/). A comparable format has A^L × 10^D combinations for L letters from a fixed alphabet followed by D digits. Examples illustrate the format and must never be used as passwords. Only explicit Copy stats can copy the length, counts, bits and format. If unavailable, offer the same text for manual selection.
+
+## Reusable board and CLI
+
+### Try Pawnword
 
 Reuse the [prototype opening](../../README.md#try-it-locally). Guide the visitor through the Giuoco Piano, showing the next move on the board or printing its coordinates in the terminal. After the sixth move, show the welcome message. The example is public and its hints belong to this mode only.
 
-## Create your own Pawnword
+### Create your own Pawnword
 
 1. Start from the standard chess position. The visitor chooses legal moves for White and Black in turn. The demo defaults to [six actions](009-input-length.md), three per side. The host can configure a different count.
 2. Wait for [explicit confirmation](010-input-controls.md) at the configured length. Save the ordered moves in memory and return to the initial position with White to move. Clear the entry history so Undo cannot reveal the saved moves.
@@ -17,7 +29,7 @@ Reuse the [prototype opening](../../README.md#try-it-locally). Guide the visitor
 
 ## Acceptance examples
 
-Run each case separately on the web and in the terminal. A pair of squares on the board corresponds to one coordinate move in the CLI.
+Run these compatibility cases separately on the reusable board and in the terminal. Test the public login flow independently with [the browser suite](../../tools/login.mjs). A pair of squares on the board corresponds to one coordinate move in the CLI.
 
 | Case | What to try | Expected result |
 | --- | --- | --- |

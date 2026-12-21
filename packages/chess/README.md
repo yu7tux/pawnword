@@ -21,6 +21,8 @@ The length counts individual moves by either player. Use `parseMove` for coordin
 
 For a ready-made board, see [@pawnword/web](https://www.npmjs.com/package/@pawnword/web).
 
+For player-selected lengths use `new ChessSession('custom', 'open')`. The first `confirm()` fixes the length. Call `checkAttempt()` to compare a complete repeat and clear just the attempt, or `confirm()` for a terminal result. `legalMoves(game.position, 'e2')` lists legal choices. Call `end()` to discard the line.
+
 **For play only.** Never enter real passwords or use the result to control access to private data.
 
 [Play the demo](https://pawnword.mechanicalmind.org/) · [Source and examples](https://github.com/yu7tux/pawnword) · [Report a bug](https://github.com/yu7tux/pawnword/issues) · MIT

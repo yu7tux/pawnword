@@ -8,7 +8,7 @@ Play both sides of a chess opening. Then try to reproduce it from memory. Even t
 
 **Just for fun.** This game protects no data and has no accounts. Anyone can skip the board. Never use real passwords. Moves stay in the current session. The CLI uses a plain terminal, so input may remain visible in scrollback.
 
-![The guided board highlights six Giuoco Piano moves for White and Black, then welcomes the player.](docs/opening.gif)
+![Save six moves, compare their possible combinations and repeat them to unlock the demo.](docs/opening.gif)
 
 ## Try it locally
 
@@ -22,7 +22,11 @@ pnpm run preview
 
 Visit [localhost](http://127.0.0.1:4173/) or open the generated **pawnword.html** directly, even offline. You can also download [pawnword.html from the 0.1.0 release](https://github.com/yu7tux/pawnword/releases/download/v0.1.0/pawnword.html) and open it without Node.js.
 
-**Try Pawnword** follows the Giuoco Piano. The gold squares show the next move.
+**Create your Pawnword** starts with White. Play both sides by clicking, tapping or dragging. Use the arrow keys, Enter or Space to select, and Escape to cancel. Choose a piece when promoting. Each dot represents one turn by either side. The eye shows only your current entry.
+
+**Save Pawnword** becomes available after one legal move. Save whenever you like. Play the same moves on the fresh board, then select **Log in**. Undo, Redo and Clear board affect only the current entry. You can retry or log out and play again. Choose **Forgot your Pawnword?** and confirm to start over. Reloading clears everything.
+
+**Guide me through an example** shows the six moves of the Giuoco Piano in gold. Save the line, then repeat it without hints. In chess notation N stands for knight, as in Nf3 from g1 to f3.
 
 | Turn | White | Black |
 | --- | --- | --- |
@@ -30,7 +34,7 @@ Visit [localhost](http://127.0.0.1:4173/) or open the generated **pawnword.html*
 | 2 | g1 → f3 | b8 → c6 |
 | 3 | f1 → c4 | f8 → c5 |
 
-**Create your own Pawnword** accepts six legal moves by default. Select a piece and destination with a click or tap. With a keyboard, use arrows, Enter or Space, and Escape to cancel. Choose a piece when promoting. Confirm to return to a fresh board. Repeat and confirm to see the result. Undo, Redo and Reset act on the current entry only. Start over or reload to end the session.
+**Your Pawnword complexity** compares counts for freely chosen lines of 1–15 moves with a fixed arrangement of letters and digits. Maximum entropy assumes equally likely sequences. Familiar openings can be easier to guess. The guided moves are public. Copy stats shares counts and the format only. Longer lines work without statistics. [How the demo works](docs/decisions/018-interactive-demo.md)
 
 ## CLI
 

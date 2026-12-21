@@ -5,12 +5,12 @@ import { read, bsd, mit } from './review.mjs'
 import { verifyNotice } from './policy.mjs'
 
 const bundle = await build({
-  entryPoints:['packages/web/dist/index.js'], bundle:true, write:false, minify:true,
+  entryPoints:['demo/app.js'], bundle:true, write:false, minify:true,
   target:'es2022', format:'esm', metafile:true, legalComments:'none'
 })
 const inputs = Object.keys(bundle.metafile.inputs)
 assert.ok(inputs.some(path => path.includes('chess.js/')))
-for (const path of inputs) assert.match(path,/^(packages\/(web|core|chess)\/dist\/|.*node_modules\/chess\.js\/)/)
+for (const path of inputs) assert.match(path,/^(demo\/(app\.js|complexity\.mjs)$|packages\/(web|core|chess)\/dist\/|.*node_modules\/chess\.js\/)/)
 const script = bundle.outputFiles[0].text
 assert.ok(script.trim() && !/<\/script/i.test(script))
 const licenses = mit + '\n\n' + bsd
