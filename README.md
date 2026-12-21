@@ -35,7 +35,7 @@ This prototype plays one scripted line. It has no chess engine, server, user acc
 
 Pawnword will let an application install just the input games it wants. Chess comes first, with [Chess960 and optional move validation](docs/decisions/003-input.md). Go comes next to test whether the same core can handle placing a stone as easily as moving a piece.
 
-The first release is planned to include a Web Component and a text CLI for Linux, Windows and macOS. An interactive terminal board will follow. The current checkout contains the browser prototype only.
+The [first public release](docs/decisions/017-release-strategy.md), 0.1.0, will let visitors choose and repeat a chess sequence through a Web Component or a text CLI. The CLI targets Linux, Windows and macOS. The current checkout contains the scripted browser prototype only.
 
 - [Game plugins and the shared core](docs/decisions/007-plugins.md)
 - [Visual privacy options](docs/decisions/011-visual-privacy.md)
