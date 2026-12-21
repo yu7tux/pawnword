@@ -17,6 +17,8 @@ Two independent choices determine the input experience.
 
 Disabling chess rules still requires a well-formed sequence. In the default [SEQUENCE mode](008-input-comparison.md), a different order counts as a different entry even if both sequences end on the same board. The host must be able to distinguish a free move from a chess move and reproduce the original setup when asking for the sequence again.
 
+[Decision 019](019-chess-engine.md) defines how the Chess plugin checks standard moves and keeps Chess960 and free movement separate.
+
 ## Behavior to verify
 
 - A white pawn from e2 to e5 on the ordinary initial board is rejected with chess rules enabled and accepted with them disabled.
