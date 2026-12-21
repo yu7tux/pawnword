@@ -8,11 +8,11 @@ A visitor should be able to play Pawnword from a browser or from a terminal on L
 
 | Stage | Scope |
 | --- | --- |
-| First version | Web Component and a simple text CLI. |
-| Following version | Interactive terminal user interface (TUI) with a navigable board. |
+| 0.1.0 | Web Component and a simple text CLI. |
+| 0.3.0 | Interactive terminal user interface (TUI) with a navigable board. |
 | Future option | Standalone executables for users without Node.js. No release date assigned. |
 
-The [package plan](013-packages.md) separates the Web Component, text CLI and TUI. Each interface can ship on its own schedule within this release order.
+The [package plan](013-packages.md) separates the Web Component, text CLI and TUI. The [release strategy](017-release-strategy.md) schedules chess extensions for 0.2.0 before the interactive terminal board in 0.3.0.
 
 ## Design boundary
 
