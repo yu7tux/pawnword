@@ -15,6 +15,7 @@
     "check": "pnpm run build && pnpm run typecheck && pnpm run check:entries && pnpm test && pnpm run check:html && pnpm run demo",
     "check:licenses": "node tools/review.mjs",
     "demo": "node tools/site.mjs",
+    "preview": "node tools/preview.mjs",
     "test:web": "node tools/browser.mjs"
   },
   "devDependencies": {

@@ -4,7 +4,7 @@ import { ChessSession, parseMove, type Mode } from '@pawnword/chess'
 const help = `pawnword [guided|custom] [--length N]
 Play both sides. Enter source and destination (e2e4). For promotion append q, r, b or n.
 Use confirm at the target count, then repeat and confirm again.
-Commands: undo, redo, reset this entry (type reset), cancel, help, exit.
+Commands: undo, redo, reset (restart this entry), cancel, help, exit.
 Local game only. No real accounts or data protection.`
 
 export class Terminal {

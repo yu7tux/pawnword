@@ -60,7 +60,7 @@ export class ChessSession {
   get position() { return this.#entry.position }
   get count() { return this.#entry.count }
   get length() { return this.#entry.length }
-  get canUndo() { return this.#entry.canUndo }
+  get canUndo() { return this.phase !== 'welcome' && this.#entry.canUndo }
   get canRedo() { return this.#entry.canRedo }
   get canConfirm() { return this.mode === 'custom' && this.#entry.canConfirm }
   get phase() {

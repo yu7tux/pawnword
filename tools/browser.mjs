@@ -8,11 +8,11 @@ const frames = process.env.PAWNWORD_FRAMES
 const browser = await chromium.launch({executablePath:process.env.PAWNWORD_BROWSER})
 console.log('Chromium', browser.version())
 try {
-  const page = await browser.newPage({hasTouch:true, offline:true, viewport:{width:1100,height:760}})
+  const page = await browser.newPage({hasTouch:true, offline:!process.env.PAWNWORD_URL, viewport:{width:1100,height:760}})
   page.setDefaultTimeout(4000)
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
-  page.on('request', r => { if (!r.isNavigationRequest()) errors.push(r.url()) })
+  page.on('request', r => { if (r.url() !== url) errors.push(r.url()) })
   page.on('console', e => { if (e.type() === 'error') errors.push(e.text()) })
   const url = process.env.PAWNWORD_URL ?? pathToFileURL('pawnword.html').href
   const board = page.locator('pawnword-board').first()
