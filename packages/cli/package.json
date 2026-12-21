@@ -1,7 +1,6 @@
 {
   "name": "@pawnword/cli",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "type": "module",
   "exports": {
     ".": {
@@ -12,5 +11,33 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yu7tux/pawnword.git",
+    "directory": "packages/cli"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES",
+    "bin.js"
+  ],
+  "engines": {
+    "node": "22.x || 24.x"
+  },
+  "description": "Play Pawnword in a plain terminal",
+  "dependencies": {
+    "@pawnword/chess": "workspace:*"
+  },
+  "bin": {
+    "pawnword": "bin.js"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.11"
   }
 }

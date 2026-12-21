@@ -20,25 +20,91 @@ importers:
       '@pawnword/web':
         specifier: workspace:*
         version: link:packages/web
+      esbuild-wasm:
+        specifier: 0.25.12
+        version: 0.25.12
+      playwright-core:
+        specifier: 1.66.1
+        version: 1.66.1
       typescript:
         specifier: 5.9.3
         version: 5.9.3
+      yaml:
+        specifier: 2.8.3
+        version: 2.8.3
 
-  packages/chess: {}
+  packages/chess:
+    dependencies:
+      '@pawnword/core':
+        specifier: workspace:*
+        version: link:../core
+      chess.js:
+        specifier: 1.4.0
+        version: 1.4.0
 
-  packages/cli: {}
+  packages/cli:
+    dependencies:
+      '@pawnword/chess':
+        specifier: workspace:*
+        version: link:../chess
+    devDependencies:
+      '@types/node':
+        specifier: 22.19.11
+        version: 22.19.11
 
   packages/core: {}
 
-  packages/web: {}
+  packages/web:
+    dependencies:
+      '@pawnword/chess':
+        specifier: workspace:*
+        version: link:../chess
 
 packages:
+
+  '@types/node@22.19.11':
+    resolution: {integrity: sha512-BH7YwL6rA93ReqeQS1c4bsPpcfOmJasG+Fkr6Y59q83f9M1WcBRHR2vM+P9eOisYRcN3ujQoiZY8uk5W+1WL8w==}
+
+  chess.js@1.4.0:
+    resolution: {integrity: sha512-BBJgrrtKQOzFLonR0l+k64A98NLemPwNsCskwb+29bRwobUa4iTm51E1kwGPbWXAcfdDa18nad6vpPPKPWarqw==}
+
+  esbuild-wasm@0.25.12:
+    resolution: {integrity: sha512-rZqkjL3Y6FwLpSHzLnaEy8Ps6veCNo1kZa9EOfJvmWtBq5dJH4iVjfmOO6Mlkv9B0tt9WFPFmb/VxlgJOnueNg==}
+    engines: {node: '>=18'}
+    hasBin: true
+
+  playwright-core@1.66.1:
+    resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   typescript@5.9.3:
     resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
     engines: {node: '>=14.17'}
     hasBin: true
 
+  undici-types@6.21.0:
+    resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
+
+  yaml@2.8.3:
+    resolution: {integrity: sha512-AvbaCLOO2Otw/lW5bmh9d/WEdcDFdQp2Z2ZUH3pX9U2ihyUY0nvLv7J6TrWowklRGPYbB/IuIMfYgxaCPg5Bpg==}
+    engines: {node: '>= 14.6'}
+    hasBin: true
+
 snapshots:
 
+  '@types/node@22.19.11':
+    dependencies:
+      undici-types: 6.21.0
+
+  chess.js@1.4.0: {}
+
+  esbuild-wasm@0.25.12: {}
+
+  playwright-core@1.66.1: {}
+
   typescript@5.9.3: {}
+
+  undici-types@6.21.0: {}
+
+  yaml@2.8.3: {}

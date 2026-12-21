@@ -19,6 +19,9 @@
     "@pawnword/cli": "workspace:*",
     "@pawnword/core": "workspace:*",
     "@pawnword/web": "workspace:*",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "esbuild-wasm": "0.25.12",
+    "playwright-core": "1.66.1",
+    "yaml": "2.8.3"
   }
 }
