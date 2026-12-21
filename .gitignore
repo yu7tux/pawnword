@@ -3,3 +3,7 @@
 Thumbs.db
 node_modules/
 /packages/*/dist/
+/site/
+/pawnword.html
+/packages/*/LICENSE
+/packages/*/THIRD_PARTY_NOTICES

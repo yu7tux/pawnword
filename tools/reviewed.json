@@ -1,0 +1,47 @@
+{
+  "typescript@5.9.3": {
+    "license": "Apache-2.0",
+    "evidence": {
+      "LICENSE.txt": "a5e9f9b1575301c7a7a03508fdaa2e05a918cc17fd21c6e898096a96d6a34f61",
+      "ThirdPartyNoticeText.txt": "01de8bc3c687a3df5a83e8b80db5006270f9f3361dbb437faf3dcc033dcd6bb1"
+    }
+  },
+  "playwright-core@1.66.1": {
+    "license": "Apache-2.0",
+    "evidence": {
+      "LICENSE": "7fab1461b41970ff376f1c9303a637076bfaaeb71cd12dd3a1c44aaf59a1a2b9",
+      "NOTICE": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d",
+      "ThirdPartyNotices.txt": "a549d329bad8806fe279f0ecae0fc0270dec7e7c2dc8ec10f90e394f7c32b144"
+    }
+  },
+  "esbuild-wasm@0.25.12": {
+    "license": "MIT",
+    "evidence": {
+      "LICENSE.md": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681"
+    }
+  },
+  "yaml@2.8.3": {
+    "license": "ISC",
+    "evidence": {
+      "LICENSE": "5bba27375d93e9119f76c1015f7672cf9ad5f70952296e0842fb2243d6376869"
+    }
+  },
+  "chess.js@1.4.0": {
+    "license": "BSD-2-Clause",
+    "evidence": {
+      "LICENSE": "0b3a3c2b4432a26bb18f9d06f5bba4de015bcc980306b7db28b06025495e2186"
+    }
+  },
+  "@types/node@22.19.11": {
+    "license": "MIT",
+    "evidence": {
+      "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  },
+  "undici-types@6.21.0": {
+    "license": "MIT",
+    "evidence": {
+      "LICENSE": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27"
+    }
+  }
+}

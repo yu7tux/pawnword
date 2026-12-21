@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Pawnword · Play your opening</title>
+<style>
+html{background:#faf6e9;color:#163832;font:16px system-ui,sans-serif}
+body{width:min(1080px,92%);margin:auto;min-height:100svh;display:flex;flex-direction:column}
+header,footer{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:20px 8px;flex-wrap:wrap}
+header{border-bottom:1px solid #16383238}
+strong{font:bold 30px Georgia;letter-spacing:-1.6px;display:flex;align-items:center;gap:10px}
+span{font-size:13px;font-weight:600}
+span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#368466;margin-right:7px}
+pawnword-board{margin:auto 0;padding:3vh 0}
+footer{font-size:14px;border-top:1px solid #16383238}
+summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+details[open]{width:100%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:600px){header,footer{padding:12px 6px}pawnword-board{padding:0}}
+</style>
+<header><strong><svg width="38" height="42" viewBox="0 0 40 44" aria-hidden="true">
+<path fill="#163832" d="M0 0H40V34L20 44L0 34Z"/>
+<path fill="#ffd464" d="M10 31V28L14 25L17 18A7 7 0 1 1 23 18L26 25L30 28V31Z"/>
+<path stroke="#163832" stroke-width="2" d="M13 19H27M11 27H29"/></svg>Pawnword</strong>
+<span>Local demo</span></header>
+<pawnword-board></pawnword-board>
+<footer><div><b>Just for fun.</b> No real accounts or data protection. Moves stay on this device.</div>
+<details><summary>Licenses</summary><pre><!-- notices --></pre></details></footer>
+<script type="module">/* bundle */</script>
+</html>

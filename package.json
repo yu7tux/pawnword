@@ -9,10 +9,13 @@
   "scripts": {
     "build": "pnpm -r run build",
     "typecheck": "pnpm -r run typecheck",
-    "test": "node --test",
+    "test": "node --test test/*.test.mjs test/*.test.js",
     "check:entries": "node tools/check-entries.mjs",
     "check:html": "node build.js && node tools/check-html.cjs",
-    "check": "pnpm run build && pnpm run typecheck && pnpm run check:entries && pnpm test && pnpm run check:html"
+    "check": "pnpm run build && pnpm run typecheck && pnpm run check:entries && pnpm test && pnpm run check:html && pnpm run demo",
+    "check:licenses": "node tools/review.mjs",
+    "demo": "node tools/site.mjs",
+    "test:web": "node tools/browser.mjs"
   },
   "devDependencies": {
     "@pawnword/chess": "workspace:*",
