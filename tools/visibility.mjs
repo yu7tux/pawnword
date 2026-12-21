@@ -27,6 +27,8 @@ async function checkEmptyRetry() {
     assert.equal(await page.locator('#note').innerText(),'Incorrect Pawnword. Try again.')
 
     // Keep the pointer state from submission. Moving it would hide the regression.
+    // Wait for the native submit tap highlight to fade, as in the independent check.
+    await page.waitForTimeout(650)
     const before = await color()
     const full = await page.screenshot({fullPage:true})
     const grid = await board.screenshot()
