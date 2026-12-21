@@ -1,0 +1,10 @@
+# Maintainer checklist for 0.1.0
+
+Track approval and evidence in [#17](https://github.com/yu7tux/pawnword/issues/17). Preparation leaves publication, tags, visibility, deployment and DNS untouched.
+
+1. Record the exact commit in the [candidate PR](https://github.com/yu7tux/pawnword/pull/23). In a fresh copy follow the [workspace checks](workspace.md), including the browser, tarballs and a clean consumer. Record skipped environments. Requalify any changed release commit.
+2. Preview `site/index.html` with `pnpm run preview` on loopback and open `pawnword.html` offline. The files should be identical. Confirm no requests during play, storage across reloads or missing license texts.
+3. Verify the four names again in the public registry and confirm authority to publish under the scope. A missing public package does not prove control. Follow [npm's scoped public package requirements](https://docs.npmjs.com/creating-and-publishing-scoped-public-packages/) for public access and authentication. Prefer an authenticated maintainer with two-factor authentication.
+4. Follow [decision 017](decisions/017-release-strategy.md). Check author metadata, all branches, issues, PRs, logs and artifacts for private information. Confirm runner isolation and security settings with the maintainer. Preserve evidence privately. Check the unassigned [starter tasks](https://github.com/yu7tux/pawnword/labels/good%20first%20issue).
+5. Obtain and record explicit approval before launch. At launch, expose only the approved repository, publish the verified archives in dependency order (core, chess, then web and CLI), and serve only the reviewed static site over HTTPS at `pawnword.mechanicalmind.org`. Keep the last known good static file for rollback. Add the approved commit and final URLs to the [release notes](release-0.1.0.md).
+6. Verify an installation from the public registry in a new project, the demo signed out, the offline download, notices and contributor links. Record results in #17 before closing the milestone.

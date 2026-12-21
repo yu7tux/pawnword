@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 0.1.0 candidate
+
+- Added a guided Giuoco Piano and a custom memory game with two explicit confirmations. The order of moves counts.
+- Added a shared core, standard chess adapter, keyboard and touch Web Component, text CLI and offline site.
+- Prepared four independently versioned 0.1.0 packages, license checks and clean consumer tests.
+
 ### Prototype
 
 - Added an offline chess demo for the Giuoco Piano. Play both sides with pointer or keyboard controls, request hints, reset the board and replay the opening.

@@ -7,7 +7,7 @@ For each new runtime dependency, explain why it is needed and which package uses
 ## User-visible change and scope
 
 ## Checks
-- [ ] Ran `node --test` and `node build.js`
+- [ ] Ran `pnpm install --frozen-lockfile` and `pnpm run check`
 - [ ] Tried the changed path in a browser or explained why it does not apply
 
 Input methods tried, checks skipped and known limitations:

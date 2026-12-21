@@ -1,12 +1,6 @@
-# Check the workspace locally
+# Local checks
 
-Use Node.js 22.x or 24.x and pnpm 10.34.10. The root `packageManager` field pins pnpm. If pnpm is missing, install it in a local tools directory outside the checkout and add that directory's `node_modules/.bin` to your shell's PATH.
-
-```sh
-npm install --prefix ../pawnword-tools pnpm@10.34.10
-```
-
-From the repository root, confirm the versions and install from the committed lockfile. The first install needs registry access or a populated cache. No hosted runner is required.
+Use Node.js 22.x or 24.x and pnpm 10.34.10. If needed, install the pinned tool with `npm install --prefix ../pawnword-tools pnpm@10.34.10` and put that directory's `node_modules/.bin` first on PATH. The first install needs registry access or a populated cache.
 
 ```sh
 node --version
@@ -15,27 +9,45 @@ pnpm install --frozen-lockfile
 pnpm run check
 ```
 
-Tested on Windows 11 x64 with Node.js 22.23.1 and 24.24.0, each with pnpm 10.34.10.
+The root is private. Four independent ESM packages export their JavaScript and declarations from `dist/index`. Core has no DOM, Node or chess dependency. Its fixed-length session stores private action copies and immutable position snapshots. Chess owns the standard adapter and the public guided line. Web handles the DOM and CLI handles stdin. Treat the core contracts as early project interfaces.
 
-## Run one step
-
-| Command | What it checks |
+| Command | Purpose |
 | --- | --- |
-| `pnpm run build` | Compile each package in strict mode and emit ESM and declarations in its own `dist/`. |
-| `pnpm run typecheck` | Check all four packages without writing output. |
-| `pnpm run check:entries` | After building, import each local package by name and check that TypeScript resolves its built declaration. |
-| `pnpm test` | Run the six prototype tests with Node's test runner. |
-| `pnpm run check:html` | Rebuild `index.html` and verify the full MIT notice, stylesheet and three scripts. |
+| `pnpm run build` | Compile the packages in dependency order. |
+| `pnpm run typecheck` | Recheck strict types without emitting files. |
+| `pnpm run check:entries` | Resolve built ESM and declaration entries by name. |
+| `pnpm test` | Run Node tests, including the six original tests, scripted stdin and five policy cases. |
+| `pnpm run check:html` | Rebuild and inspect the original guided prototype. |
+| `pnpm run demo` | Review dependencies and generate notices, pawnword.html and site/index.html from built packages. Verify both outputs. |
 
-`pnpm run check` runs these steps in order and stops on failure. To try only the [guided prototype](../README.md#try-it-locally), run `node --test` and `node build.js` without installing anything. Open `index.html` offline and choose **Forgot your opening?** for hints.
+`pnpm run check` runs these stages in order. Test the original prototype alone without installing packages with `node --test test/opening.test.js test/ui.test.js`, then `node build.js` and open `index.html`. The release demo is **pawnword.html**.
 
-## Package boundaries and tools
+## Browser and CLI
 
-Each [planned package](decisions/013-packages.md) starts at its own private `0.0.0` with an empty module. The local names do not imply ownership of an npm scope. The root uses `workspace:*` development links to exercise each package as a consumer. The packages have no runtime dependencies or links to one another.
+After the main check, run `pnpm exec playwright-core install chromium` or set `PAWNWORD_BROWSER` to an installed Chromium executable. Run `pnpm run test:web`. The browser test opens the offline file and compares moves, board contents, counts, turns and completion events with the CLI using [shared fixtures](../test/scenarios.mjs). The separate stdin tests exercise LF and CRLF. To check a served copy, start `pnpm run preview` and set `PAWNWORD_URL` to `http://127.0.0.1:4173/` for the browser test. Stop preview with Ctrl+C. Set `PAWNWORD_FRAMES` to an existing folder to capture the eight guided frames used for the README.
 
-- `@pawnword/core` is for shared logic and contracts.
-- `@pawnword/chess` is for chess rules and actions.
-- `@pawnword/web` is the only package with DOM types.
-- `@pawnword/cli` is for terminal interaction.
+To check failure propagation, in a disposable copy add a local `test/negative.test.mjs` containing `throw Error('negative probe')`. Verify that `pnpm run check` exits nonzero and names the failing test. Keep the probe out of Git.
 
-The root remains CommonJS for the existing scripts. Only the packages opt into ESM. TypeScript 5.9.3 (Apache-2.0) compiles the packages, checks types and resolves declarations. It is the only external development dependency and has no transitive dependencies. pnpm 10.34.10 (MIT) manages installs and runs scripts. Neither tool contributes code to the standalone HTML.
+## Check the packed files
+
+Run the main check first. Choose an empty archive location and a new consumer path outside the repository, with no spaces or shell punctuation.
+
+```sh
+pnpm -r pack --pack-destination ../packs
+node tools/consumer.mjs ../packs ../consumer
+```
+
+Use pnpm for packing to replace workspace links with exact versions. The consumer check needs npm, tar and the browser above. It verifies the archive file lists, runs the equivalent of the [local installation](../README.md#use-the-packages) with install scripts disabled, inspects runtime dependencies, MIT and BSD texts, compiles a strict standalone TypeScript example, runs ESM and the installed CLI, and mounts the installed component. It uses the checkout's compiler, browser driver and bundler as test tools. The application resolves all imports from the fresh npm installation. No registry writes are needed.
+
+## Dependency review
+
+Run `pnpm run check:licenses`. The [policy](decisions/020-dependencies.md) applies to every resolved version. Compare installed license and notice texts before updating the approved hashes in [reviewed.json](../tools/reviewed.json). A new version or changed evidence stops the build. Review additional terms, exceptions, bundled helpers and assets manually. The current ESM bundle targets ES2022 and needs only the runtime library's third-party notice.
+
+| Sample review path | Result | Distribution |
+| --- | --- | --- |
+| Chess → chess.js 1.4.0 | BSD-2-Clause, both conditions and disclaimer retained | npm dependency, full notice also in CLI, web, Chess and HTML |
+| CLI → @types/node 22.19.11 → undici-types 6.21.0 | MIT for both | Development types |
+| Root → TypeScript 5.9.3 and playwright-core 1.66.1 | Apache-2.0, licenses and ancillary notices checked | Compiler and test driver |
+| Root → yaml 2.8.3 and esbuild-wasm 0.25.12 | ISC and MIT respectively | Lockfile reader and bundler |
+
+The [Dependabot configuration](../.github/dependabot.yml) uses GitHub's [npm ecosystem for pnpm](https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories) at the workspace root. Verify the graph, alerts and security updates separately with the maintainer. No hosted runner is required.
