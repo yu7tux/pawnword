@@ -22,6 +22,12 @@ Private Board is the adopted priority for the next iteration. The computer shows
 
 Before implementation, specify how to bind confirmation to that session, verify it independently, expire or cancel requests, handle disconnections and prevent replay. An arbitrary client message cannot prove a login. The local 0.1.0 demo includes no phone pairing or QR control.
 
+## Position Mode (P2)
+
+Can players remember a picture more easily than a sequence of moves? The first proposed experiment starts with an empty board. Place four pieces, confirm the layout, then recreate it from memory in any order. Repeated pieces and positions that are impossible in a chess game are welcome. Only the squares, piece types and colors need to match.
+
+Compare recall immediately and after a delay with the existing sequence game. Contributors can suggest accessible controls and ways to test recall in [RFC #37](https://github.com/yu7tux/pawnword/issues/37). The proposal is open for discussion and has no target release.
+
 ## Android and iOS
 
 Private Board remains the next priority. The priorities below guide exploration. No mobile release has a version or date yet. The [current demo](docs/decisions/018-interactive-demo.md) is a memory game. Use made-up moves and test accounts only.
@@ -31,7 +37,7 @@ Private Board remains the next priority. The priorities below guide exploration.
 Could someone use a familiar chessboard to open a password manager and sign in to an existing app? The goal is to work with apps and websites that already support autofill, without asking them to understand chess moves.
 
 1. On a sign-in form, the user chooses Pawnword Vault from the phone’s autofill options.
-2. Vault shows the requesting app or website and the matching account. The user plays a short sequence on the phone. A separate experiment could ask them to reconstruct a position.
+2. Vault shows the requesting app or website and the matching account. The user plays a short sequence on the phone. A separate experiment could use [Position Mode](#position-mode-p2) at vault unlock.
 3. The user confirms with the device’s authentication prompt. Only the selected credential goes to the intended destination. The moves stay on the phone.
 
 Start with a local vault of fictitious accounts. Test the flow with [Android Credential Manager](https://developer.android.com/identity/sign-in/credential-provider) and an [iOS AutoFill credential provider extension](https://developer.apple.com/documentation/authenticationservices/ascredentialproviderviewcontroller/). Check that cancelling, switching apps or encountering an unfamiliar destination leaves the form empty. Compare completion time, errors and recall with ordinary autofill.
