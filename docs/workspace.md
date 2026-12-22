@@ -6,6 +6,7 @@ Use Node.js 22.x or 24.x and pnpm 10.34.10. If needed, install the pinned tool w
 node --version
 pnpm --version
 pnpm install --frozen-lockfile
+pnpm run check:licenses
 pnpm run check
 ```
 
@@ -21,6 +22,25 @@ The root is private. Four independent ESM packages export their JavaScript and d
 | `pnpm run demo` | Review dependencies and generate notices, pawnword.html and site/index.html from built packages. Verify both outputs. |
 
 `pnpm run check` runs these stages in order. Test the original prototype alone without installing packages with `node --test test/opening.test.js test/ui.test.js`, then `node build.js` and open `index.html`. The release demo is **pawnword.html**.
+
+## GitHub Actions
+
+[Pawnword CI](../.github/workflows/ci.yml) runs on pushes to `main` and pull requests targeting `main`, including forks and Dependabot. It uses a read-only checkout without persisted credentials. No repository secrets are needed. Run the commands above from a clean checkout on both Node 22 and 24 to reproduce the Linux jobs. The license check reads the existing review inventory. An unknown version stops the job even when unit tests would pass.
+
+The Node 24 job also runs the following commands on Ubuntu after the workspace check. The temporary directory must be outside the checkout.
+
+```sh
+pnpm exec playwright-core install --with-deps chromium
+pnpm run test:web
+scratch=$(mktemp -d)
+mkdir "$scratch/packs"
+pnpm -r pack --pack-destination "$scratch/packs"
+node tools/consumer.mjs "$scratch/packs" "$scratch/consumer"
+```
+
+For a failure check, remove one reviewed version from `tools/reviewed.json` in a disposable branch. Both jobs should fail at the license step. Restore the file before merging and verify both jobs pass.
+
+Maintainers still review license terms and bundled code, inspect changes to pinned actions, and check accessibility, real touch devices and other browsers manually. CI does not publish packages or deploy the demo.
 
 ## Browser and CLI
 
@@ -50,4 +70,4 @@ Run `pnpm run check:licenses`. The [policy](decisions/020-dependencies.md) appli
 | Root → TypeScript 5.9.3 and playwright-core 1.66.1 | Apache-2.0, licenses and ancillary notices checked | Compiler and test driver |
 | Root → yaml 2.9.1 and esbuild-wasm 0.28.2 | ISC and MIT respectively | Lockfile reader and bundler (helper notice in HTML) |
 
-The [Dependabot configuration](../.github/dependabot.yml) uses GitHub's [npm ecosystem for pnpm](https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories) at the workspace root. Verify the graph, alerts and security updates separately with the maintainer. No hosted runner is required.
+The [Dependabot configuration](../.github/dependabot.yml) uses GitHub's [npm ecosystem for pnpm](https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories) at the workspace root. Verify the graph, alerts and security updates separately with the maintainer.

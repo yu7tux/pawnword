@@ -1,0 +1,64 @@
+name: Pawnword CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pawnword-ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Node ${{ matrix.node }} / Linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+
+      - name: Set up pnpm from package.json
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify reviewed versions and license evidence
+        run: pnpm run check:licenses
+
+      - name: Build, typecheck, test and verify the demo
+        run: pnpm run check
+
+      - name: Install Chromium and system dependencies
+        if: matrix.node == 24
+        run: pnpm exec playwright-core install --with-deps chromium
+
+      - name: Test browser flows and board visibility
+        if: matrix.node == 24
+        run: pnpm run test:web
+
+      - name: Pack and test all four packages in a clean project
+        if: matrix.node == 24
+        run: |
+          scratch=$(mktemp -d "$RUNNER_TEMP/pawnword.XXXXXXXX")
+          mkdir "$scratch/packs"
+          pnpm -r pack --pack-destination "$scratch/packs"
+          node tools/consumer.mjs "$scratch/packs" "$scratch/consumer"
