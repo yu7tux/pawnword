@@ -22,6 +22,31 @@ Private Board is the adopted priority for the next iteration. The computer shows
 
 Before implementation, specify how to bind confirmation to that session, verify it independently, expire or cancel requests, handle disconnections and prevent replay. An arbitrary client message cannot prove a login. The local 0.1.0 demo includes no phone pairing or QR control.
 
+## Android and iOS
+
+Private Board remains the next priority. The priorities below guide exploration. No mobile release has a version or date yet. The [current demo](docs/decisions/018-interactive-demo.md) is a memory game. Use made-up moves and test accounts only.
+
+### Pawnword Vault — mobile password manager (P2)
+
+Could someone use a familiar chessboard to open a password manager and sign in to an existing app? The goal is to work with apps and websites that already support autofill, without asking them to understand chess moves.
+
+1. On a sign-in form, the user chooses Pawnword Vault from the phone’s autofill options.
+2. Vault shows the requesting app or website and the matching account. The user plays a short sequence on the phone. A separate experiment could ask them to reconstruct a position.
+3. The user confirms with the device’s authentication prompt. Only the selected credential goes to the intended destination. The moves stay on the phone.
+
+Start with a local vault of fictitious accounts. Test the flow with [Android Credential Manager](https://developer.android.com/identity/sign-in/credential-provider) and an [iOS AutoFill credential provider extension](https://developer.apple.com/documentation/authenticationservices/ascredentialproviderviewcontroller/). Check that cancelling, switching apps or encountering an unfamiliar destination leaves the form empty. Compare completion time, errors and recall with ordinary autofill.
+
+Matching a sequence or position alone must never release credentials. Use the platform to protect vault keys independently of the moves. Before considering real accounts, document the threat model, platform-backed key storage, destination checks, recovery and device loss in a [public RFC](GOVERNANCE.md#choosing-the-right-process). Require an independent security review before handling real credentials.
+
+### Other mobile work
+
+| Project | Priority | First experiment |
+| --- | --- | --- |
+| Pawnword Mobile | P1 | Build an offline Android and iOS prototype using the existing core and chess packages. Evaluate Capacitor for reusing the web board. Test touch input, accessibility and resuming after an interruption on both platforms. |
+| Private Board | P1 | Use the phone as the board for the desktop QR flow described above. With a test session, check that the phone identifies the right computer and that an expired or cancelled request cannot complete. |
+| Pawnword SDK | P2 | Embed the board in a sample app on each platform. Let the host handle completion and cancellation without receiving the move history. Keep authentication decisions with the host. |
+| Pawnword OS | P3 | Explore a chess lock screen on an Android Open Source Project (AOSP) emulator as a separate research project. The mobile apps leave the system lock screen unchanged. |
+
 ## Later milestones
 
 | Milestone | Goal |
