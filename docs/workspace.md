@@ -41,13 +41,13 @@ Use pnpm for packing to replace workspace links with exact versions. The consume
 
 ## Dependency review
 
-Run `pnpm run check:licenses`. The [policy](decisions/020-dependencies.md) applies to every resolved version. Compare installed license and notice texts before updating the approved hashes in [reviewed.json](../tools/reviewed.json). A new version or changed evidence stops the build. Review additional terms, exceptions, bundled helpers and assets manually. The current ESM bundle targets ES2022 and needs only the runtime library's third-party notice.
+Run `pnpm run check:licenses`. The [policy](decisions/020-dependencies.md) applies to every resolved version. Compare installed license and notice texts before updating the approved hashes in [reviewed.json](../tools/reviewed.json). A new version or changed evidence stops the build. Review additional terms, exceptions, bundled helpers and assets manually. The ES2022 demo bundle includes chess.js and module helpers emitted by esbuild. Both HTML outputs include the chess.js BSD notice and the reviewed esbuild-wasm MIT license. The npm packages ship without those bundler helpers.
 
 | Sample review path | Result | Distribution |
 | --- | --- | --- |
 | Chess → chess.js 1.4.0 | BSD-2-Clause, both conditions and disclaimer retained | npm dependency, full notice also in CLI, web, Chess and HTML |
 | CLI → @types/node 22.19.11 → undici-types 6.21.0 | MIT for both | Development types |
 | Root → TypeScript 5.9.3 and playwright-core 1.66.1 | Apache-2.0, licenses and ancillary notices checked | Compiler and test driver |
-| Root → yaml 2.9.1 and esbuild-wasm 0.25.12 | ISC and MIT respectively | Lockfile reader and bundler |
+| Root → yaml 2.9.1 and esbuild-wasm 0.28.2 | ISC and MIT respectively | Lockfile reader and bundler (helper notice in HTML) |
 
 The [Dependabot configuration](../.github/dependabot.yml) uses GitHub's [npm ecosystem for pnpm](https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories) at the workspace root. Verify the graph, alerts and security updates separately with the maintainer. No hosted runner is required.

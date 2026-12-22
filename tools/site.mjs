@@ -1,7 +1,7 @@
-import { build } from 'esbuild-wasm'
+import { build, version } from 'esbuild-wasm'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
-import { read, bsd, mit } from './review.mjs'
+import { read, bsd, mit, rows } from './review.mjs'
 import { verifyNotice } from './policy.mjs'
 
 const bundle = await build({
@@ -13,7 +13,10 @@ assert.ok(inputs.some(path => path.includes('chess.js/')))
 for (const path of inputs) assert.match(path,/^(demo\/(app\.js|complexity\.mjs)$|packages\/(web|core|chess)\/dist\/|.*node_modules\/chess\.js\/)/)
 const script = bundle.outputFiles[0].text
 assert.ok(script.trim() && !/<\/script/i.test(script))
-const licenses = mit + '\n\n' + bsd
+const bundler = rows.find(row => row.key === 'esbuild-wasm@' + version)
+assert.ok(bundler?.text.trim(), 'Missing reviewed license for esbuild-wasm@' + version)
+const helperNotice = bundler.key + ' (' + bundler.license + ')\n\n' + bundler.text.trim()
+const licenses = mit + '\n\n' + bsd + '\n\n' + helperNotice
 const page = read('demo/page.html').replace('/* bundle */', () => script)
   .replace('<!-- notices -->', () => licenses)
 mkdirSync('site', {recursive:true})
@@ -25,6 +28,7 @@ for (const path of ['site/index.html','pawnword.html']) {
   assert.ok(output.includes('<script type="module">'+script+'</script>'))
   assert.doesNotMatch(output,/<(?:script|link|img)\b[^>]+(?:src|href)=/i)
   verifyNotice(output,licenses)
+  verifyNotice(output,helperNotice)
   console.log(path, Buffer.byteLength(output),'bytes, inline bundle and licenses verified')
 }
 writeFileSync('THIRD_PARTY_NOTICES',bsd+'\n')
