@@ -48,6 +48,6 @@ Run `pnpm run check:licenses`. The [policy](decisions/020-dependencies.md) appli
 | Chess → chess.js 1.4.0 | BSD-2-Clause, both conditions and disclaimer retained | npm dependency, full notice also in CLI, web, Chess and HTML |
 | CLI → @types/node 22.19.11 → undici-types 6.21.0 | MIT for both | Development types |
 | Root → TypeScript 5.9.3 and playwright-core 1.66.1 | Apache-2.0, licenses and ancillary notices checked | Compiler and test driver |
-| Root → yaml 2.8.3 and esbuild-wasm 0.25.12 | ISC and MIT respectively | Lockfile reader and bundler |
+| Root → yaml 2.9.1 and esbuild-wasm 0.25.12 | ISC and MIT respectively | Lockfile reader and bundler |
 
 The [Dependabot configuration](../.github/dependabot.yml) uses GitHub's [npm ecosystem for pnpm](https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories) at the workspace root. Verify the graph, alerts and security updates separately with the maintainer. No hosted runner is required.
