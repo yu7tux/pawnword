@@ -49,8 +49,8 @@ importers:
         version: link:../chess
     devDependencies:
       '@types/node':
-        specifier: 22.19.11
-        version: 22.19.11
+        specifier: 22.20.8
+        version: 22.20.8
 
   packages/core: {}
 
@@ -62,8 +62,8 @@ importers:
 
 packages:
 
-  '@types/node@22.19.11':
-    resolution: {integrity: sha512-BH7YwL6rA93ReqeQS1c4bsPpcfOmJasG+Fkr6Y59q83f9M1WcBRHR2vM+P9eOisYRcN3ujQoiZY8uk5W+1WL8w==}
+  '@types/node@22.20.8':
+    resolution: {integrity: sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA==}
 
   chess.js@1.4.0:
     resolution: {integrity: sha512-BBJgrrtKQOzFLonR0l+k64A98NLemPwNsCskwb+29bRwobUa4iTm51E1kwGPbWXAcfdDa18nad6vpPPKPWarqw==}
@@ -93,7 +93,7 @@ packages:
 
 snapshots:
 
-  '@types/node@22.19.11':
+  '@types/node@22.20.8':
     dependencies:
       undici-types: 6.21.0
 
