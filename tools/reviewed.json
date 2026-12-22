@@ -32,7 +32,7 @@
       "LICENSE": "0b3a3c2b4432a26bb18f9d06f5bba4de015bcc980306b7db28b06025495e2186"
     }
   },
-  "@types/node@22.19.11": {
+  "@types/node@22.20.8": {
     "license": "MIT",
     "evidence": {
       "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
