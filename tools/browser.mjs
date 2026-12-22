@@ -64,6 +64,7 @@ try {
           labels:Array.from(root.querySelectorAll('[data-square]'), b=>b.ariaLabel),
           count:root.querySelector('meter').value, hints:root.querySelectorAll('.hint').length,
           status:root.querySelector('#status').textContent,
+          instruction:root.querySelector('p').textContent,
           undo:!root.querySelector('#undo').disabled, confirm:!root.querySelector('#confirm').disabled,
           results:window.results
         }
@@ -84,11 +85,24 @@ try {
       if (!done && !game.canConfirm) assert.ok(view.status.includes(game.position.turn+' to move'))
       if (!done) assert.doesNotMatch(view.status,/match|different|wrong/i)
       if (step === 'e2e5') assert.match(view.status,/Illegal/)
+      if (mode === 'guided' && game.hint?.move === 'g1f3') {
+        assert.match(view.status,/g1 → f3 \(Nf3\)/)
+        assert.match(view.instruction,/N means knight\. K is reserved for king\./)
+      } else assert.doesNotMatch(view.instruction,/N means knight/)
     }
     assert.equal(game.phase,result)
     console.log(name, result)
   }
 
+  await page.setViewportSize({width:320,height:610})
+  await page.goto(url)
+  await el('#guided').tap()
+  for (const s of ['e2','e4','e7','e5']) await square(s).tap()
+  // Check before tapping g1: Playwright would scroll the knight into view.
+  const knight = await square('g1').boundingBox()
+  assert.ok(knight && knight.y >= 0 && knight.y + knight.height <= page.viewportSize().height,
+    'The guided knight must be visible after e5: ' + JSON.stringify(knight))
+  await page.setViewportSize({width:1100,height:760})
   await page.goto(url)
   await el('#custom').press('Enter')
   for (const key of ['Enter','Escape']) await page.keyboard.press(key)

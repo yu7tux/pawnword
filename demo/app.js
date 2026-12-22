@@ -122,7 +122,8 @@ function mount(root, signal) {
     $('#turn').textContent=full||guide&&!hint?'Sequence entered':pos.blocked?'No legal moves':pos.turn+' to move'+(pos.check?' · Check':'')
     $('#turn').className=pos.turn==='Black'?'black':''
     $('#tip').textContent=full?'Ready to log in':hint?'Play '+hint.slice(0,2)+' → '+hint.slice(2):sel?'Choose a highlighted square':guide?'Ready to save':'Tap or drag a piece'
-    const message=flash||(hint?'Follow the gold squares for a six-move example.':full?'All moves entered. Select Log in.':pos.blocked&&saved?'No legal moves. Undo or clear the board.':saved?'Each move counts, for White and Black.':n?'Save now or keep playing.':'Choose any number of moves.')
+    const guidance=hint==='g1f3'?'In Nf3, N means knight. K is reserved for king.':'Follow the gold squares for a six-move example.'
+    const message=flash||(hint?guidance:full?'All moves entered. Select Log in.':pos.blocked&&saved?'No legal moves. Undo or clear the board.':saved?'Each move counts, for White and Black.':n?'Save now or keep playing.':'Choose any number of moves.')
     $('#note').textContent=message;$('#note').className=tone
     view.render(pos,{selected:sel,cursor,last,hint,destinations:true,disabled:full||!!promo||(guide&&!hint)})
   }

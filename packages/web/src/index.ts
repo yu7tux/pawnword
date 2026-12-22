@@ -158,6 +158,7 @@ export function registerPawnword() {
         phase === 'welcome' ? 'Six moves, two bishops in play. Ready to make your own?' :
         phase === 'match' ? 'You played every move in the same order.' :
         phase === 'mismatch' ? 'The moves or their order changed. Give it another go.' :
+        game.mode === 'guided' && hint?.move === 'g1f3' ? 'Follow the gold squares. N means knight. K is reserved for king.' :
         hint ? 'Follow the gold squares. Select the piece, then its destination.' :
         phase === 'repeat' ? 'Repeat the same moves in order, then confirm.' :
         'Play both colors. Each turn counts as one move. Confirm when you reach ' + length + '.'
