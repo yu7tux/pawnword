@@ -21,8 +21,8 @@ importers:
         specifier: workspace:*
         version: link:packages/web
       esbuild-wasm:
-        specifier: 0.25.12
-        version: 0.25.12
+        specifier: 0.28.2
+        version: 0.28.2
       playwright-core:
         specifier: 1.66.1
         version: 1.66.1
@@ -68,8 +68,8 @@ packages:
   chess.js@1.4.0:
     resolution: {integrity: sha512-BBJgrrtKQOzFLonR0l+k64A98NLemPwNsCskwb+29bRwobUa4iTm51E1kwGPbWXAcfdDa18nad6vpPPKPWarqw==}
 
-  esbuild-wasm@0.25.12:
-    resolution: {integrity: sha512-rZqkjL3Y6FwLpSHzLnaEy8Ps6veCNo1kZa9EOfJvmWtBq5dJH4iVjfmOO6Mlkv9B0tt9WFPFmb/VxlgJOnueNg==}
+  esbuild-wasm@0.28.2:
+    resolution: {integrity: sha512-GccVwhv3mmOUVQHCQm2Ox/rby8n/EqUwvZxE6Pjfikrq/lWw9g9WX/u9EykWnpot3Ko6j426DgQdea2xWKIAQA==}
     engines: {node: '>=18'}
     hasBin: true
 
@@ -99,7 +99,7 @@ snapshots:
 
   chess.js@1.4.0: {}
 
-  esbuild-wasm@0.25.12: {}
+  esbuild-wasm@0.28.2: {}
 
   playwright-core@1.66.1: {}
 
