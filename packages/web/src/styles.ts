@@ -43,4 +43,7 @@ meter{width:100%;height:14px;accent-color:#1f6549}
  .controls button{padding:8px}
  #keys{font-size:12px}
 }
+@container(max-width:360px){
+ main{gap:6px;padding-top:4px}
+}
 `
