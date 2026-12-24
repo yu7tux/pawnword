@@ -1,4 +1,4 @@
-import { ChessSession, type Mode, type Move } from '@pawnword/chess'
+import { ChessSession, legalMoves, type Mode, type Move } from '@pawnword/chess'
 import { ChessBoard, names } from './board.js'
 export { ChessBoard } from './board.js'
 import { styles } from './styles.js'
@@ -109,7 +109,7 @@ export function registerPawnword() {
         this.#selected = to
         this.#render(to + ' selected. Choose a destination.')
       } else if (!from) this.#render('Select a piece of your color first.')
-      else if (game.position.board[from].toLowerCase() === 'p' && /[18]$/.test(to)) {
+      else if (legalMoves(game.position, from).some(move => move.to === to && move.promotion)) {
         this.#promotion = {from, to}
         this.#render('Choose a promotion.')
         this.#get('[data-piece]').focus()

@@ -121,6 +121,13 @@ try {
   })
   assert.ok(await second.locator('#undo').isDisabled())
   await page.setViewportSize({width:375,height:812})
+  for (const s of ['e2','e8']) await second.locator('[data-square="'+s+'"]').tap()
+  assert.ok(await second.locator('#promotion').isHidden())
+  assert.match(await second.locator('#status').innerText(),/Illegal move/)
+  assert.match(await second.locator('#status').innerText(),/0 \/ 9 · White/)
+  for (const s of ['e2','e4']) await second.locator('[data-square="'+s+'"]').tap()
+  assert.match(await second.locator('#status').innerText(),/1 \/ 9 · Black/)
+  await second.locator('#undo').tap()
   for (const s of 'a2 a4 h7 h5 a4 a5 h5 h4 a5 a6 h4 h3 a6 b7 h3 g2 b7 a8'.split(' ')) {
     await second.locator('[data-square="'+s+'"]').tap()
   }
