@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { ChessSession, parseMove } from '@pawnword/chess'
+import { ChessSession, legalMoves, parseMove } from '@pawnword/chess'
 
 function line(moves) {
   const game = new ChessSession('custom', 16)
@@ -51,4 +51,24 @@ test('en passant and all promotion choices survive history navigation', () => {
     assert.equal(promotion.play(parseMove('b7a8')), false)
     assert.equal(restored(promotion, 'b7a8' + piece).a8, piece.toUpperCase())
   }
+})
+
+test('en passant expires after one turn and undo restores it', () => {
+  const game = line('e2e4 a7a6 e4e5 d7d5')
+  const offered = () => legalMoves(game.position, 'e5').some(move => move.to === 'd6')
+  assert.ok(offered())
+  for (const move of ['g1f3', 'a6a5']) assert.ok(game.play(parseMove(move)))
+  assert.equal(offered(), false)
+  const expired = game.position
+  assert.equal(game.play(parseMove('e5d6')), false)
+  assert.deepEqual(game.position, expired)
+  assert.equal(game.position.turn, 'White')
+  assert.equal(game.count, 6)
+  game.undo()
+  game.undo()
+  assert.ok(offered())
+  assert.ok(game.play(parseMove('e5d6')))
+  assert.equal(game.position.board.d6, 'P')
+  assert.equal(game.position.board.d5, undefined)
+  assert.equal(game.canRedo, false)
 })
